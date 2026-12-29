@@ -1,0 +1,1077 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-plku97MnfqAIK/Jn6+qbEnTdQ0aPiZ2xs/k1NpQ0m8Y='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>ETL Control Center</title>
+  <style>:root{--bg:#0d1727;--panel:#152337;--panel2:#1a2b3f;--stroke:#2a3d54;--text:#f5f7ff;--muted:#a9bacc;--mint:#65e3c9;--blue:#79cfff;--lav:#a8b5ff;--amber:#f7bf62;--red:#fa8691;--gray:#879ab3}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}button,select{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--mint);outline-offset:3px}button:hover{filter:brightness(1.13)}.shell{min-height:100vh;display:grid;grid-template-columns:208px minmax(0,1fr)}aside{border-right:1px solid var(--stroke);padding:24px 14px;display:flex;flex-direction:column;gap:26px;background:#0f1b2c}.brand{display:flex;gap:11px;align-items:center;padding:0 6px}.logo{width:37px;height:37px;border:2px solid var(--mint);border-radius:11px;display:grid;place-items:center;font-size:23px;color:var(--mint);font-weight:700;flex:none}.brand strong{font-size:15px;display:block;letter-spacing:.03em}.brand small{font-size:11px;color:var(--muted)}nav{display:flex;flex-direction:column;gap:5px}nav button{display:flex;align-items:center;gap:10px;text-align:left;background:transparent;border:0;border-radius:8px;color:var(--muted);padding:13px 10px;min-height:46px;font-weight:600}nav button[aria-current="page"]{color:var(--mint);background:#193a45;box-shadow:inset 3px 0 var(--mint)}nav .navmark{width:18px;text-align:center;font-size:17px}.asidefoot{margin-top:auto;border-top:1px solid var(--stroke);padding:15px 7px;color:var(--muted);font-size:12px}.asidefoot strong{color:var(--text);display:block}.demo{display:flex;gap:7px;align-items:center;color:var(--amber);font-size:12px}.dot{width:8px;height:8px;background:currentColor;border-radius:100%;display:inline-block;flex:none}.main{min-width:0;padding:24px 24px 18px}.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:16px}h1{font-size:27px;line-height:1.13;margin:0 0 6px;letter-spacing:-.02em}h2{font-size:15px;margin:0;letter-spacing:-.01em}h3{font-size:14px;margin:0}p{margin:0}small,.sub{color:var(--muted);font-size:12px}.top-meta{display:flex;align-items:flex-end;flex-direction:column;gap:4px;text-align:right}.tag{border:1px solid #6d552c;background:#322a20;color:var(--amber);font-size:11px;border-radius:6px;padding:4px 9px;font-weight:700;letter-spacing:.03em;white-space:nowrap}.filters{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap;margin-bottom:16px}.field{display:flex;flex-direction:column;gap:5px;flex:0 1 175px;min-width:125px}.field label{font-size:11px;color:var(--muted);font-weight:600}select{width:100%;background:#17273a;border:1px solid var(--stroke);padding:8px 10px;border-radius:8px;height:40px}.btn{height:40px;background:#1a2b3f;border:1px solid var(--stroke);border-radius:8px;padding:0 13px;font-weight:650;white-space:nowrap}.btn.primary{background:#193a45;color:var(--mint);border-color:#326460}.filters .spacer{flex:1}.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:12px}.card{background:var(--panel);border:1px solid var(--stroke);border-radius:12px;min-width:0;overflow:hidden}.metric{padding:14px 15px;min-height:103px}.metric .label{font-size:12px;color:var(--muted);font-weight:650}.metric .num{font-size:31px;line-height:1.15;font-weight:750;letter-spacing:-.025em;font-variant-numeric:tabular-nums;margin:6px 0 4px}.num.mint{color:var(--mint)}.num.amber{color:var(--amber)}.metric small{display:block;font-size:11px;line-height:1.35}.row2{display:grid;grid-template-columns:minmax(0,1.52fr) minmax(0,1fr);gap:12px;margin-bottom:12px}.cardhead{padding:13px 15px 9px;display:flex;align-items:flex-start;justify-content:space-between;gap:10px}.pad{padding:0 15px 15px}.legend{display:flex;flex-wrap:wrap;gap:10px;color:var(--muted);font-size:11px}.legend span{display:inline-flex;gap:5px;align-items:center}.key{width:9px;height:9px;border-radius:2px;display:inline-block;flex:none}.good{background:var(--mint)}.warn{background:var(--amber)}.bad{background:var(--red)}.other{background:var(--gray)}.active{background:var(--blue)}.chartwrap{display:flex;height:154px;gap:9px;margin-top:12px}.axis{width:22px;display:flex;flex-direction:column;justify-content:space-between;text-align:right;font-size:11px;color:var(--muted);padding-bottom:21px}.plot{flex:1;min-width:0;display:flex;align-items:stretch;justify-content:space-around;gap:6px;position:relative;background:repeating-linear-gradient(to top,transparent 0,transparent calc(25% - 1px),#304056 calc(25% - 1px),#304056 25%);background-size:100% calc(100% - 24px);background-repeat:no-repeat}.barcol{height:100%;display:flex;flex:1;min-width:0;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px}.stack{height:calc(100% - 24px);width:min(42px,73%);display:flex;flex-direction:column;justify-content:flex-end}.segment{border-bottom:1px solid #132235;min-height:0}.segment:last-child{border-bottom:0}.xlab{font-size:10px;color:var(--muted);height:21px;text-align:center;white-space:nowrap}.issue-list{display:flex;flex-direction:column;gap:7px}.issue{border:1px solid var(--stroke);background:#192a3d;border-radius:8px;padding:9px 10px;text-align:left;color:var(--text);display:flex;gap:9px;align-items:center;min-height:54px}.issue .line{display:flex;min-width:0;flex-direction:column;flex:1}.issue .line strong{font-size:12px}.issue .line small{font-size:11px;overflow-wrap:anywhere}.issue .arrow{color:var(--muted);font-size:20px}.severity{width:8px;height:8px;border-radius:50%;flex:none}.badge{display:inline-flex;align-items:center;gap:5px;border-radius:6px;padding:3px 7px;font-size:11px;font-weight:650;white-space:nowrap}.s-ok{background:#193d3b;color:var(--mint)}.s-warn{background:#3d3224;color:var(--amber)}.s-fail{background:#432a39;color:var(--red)}.s-run{background:#203b55;color:var(--blue)}.s-other{background:#29394d;color:#ced7e5}.tablewrap{overflow:auto;max-width:100%}table{width:100%;border-collapse:collapse;white-space:nowrap;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:10px 13px;border-top:1px solid var(--stroke);font-size:12px}th{color:var(--muted);font-size:11px;font-weight:650;background:#142134}td.numr,th.numr{text-align:right}td:first-child{font-weight:650}tr[data-id]{cursor:pointer}tr[data-id]:hover,tr[data-id]:focus-within{background:#203448}.link{background:none;border:none;color:var(--mint);font-weight:650;padding:0;cursor:pointer;text-align:left;font-size:12px}.muted{color:var(--muted)}.caveat{font-size:11px;color:var(--muted);margin:10px 0 0;line-height:1.45}.empty{padding:18px 12px;color:var(--muted);text-align:center}.stackline{display:flex;height:12px;background:#293b51;border-radius:5px;overflow:hidden;gap:1px}.stackline div{height:100%}.quality-grid,.source-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.qualityrow{display:grid;grid-template-columns:1fr 96px;align-items:center;gap:8px;margin:13px 0}.qualityrow strong{font-size:12px}.meter{height:8px;border-radius:5px;background:#283a51;overflow:hidden;margin-top:5px}.meter>div{height:100%;border-radius:5px;background:var(--mint)}.mini{font-size:12px;color:var(--muted);text-align:right}.wide{grid-column:1/-1}.detailtitle{display:flex;justify-content:space-between;align-items:center;gap:12px}.sourceitem{padding:15px}.sourceitem .head{display:flex;justify-content:space-between;gap:10px;margin-bottom:10px}.definition{margin:6px 0;font-size:12px;color:var(--muted)}.sourceitem dl,dialog dl{display:grid;grid-template-columns:minmax(110px,1fr) 1fr;gap:7px 10px;font-size:12px;margin:12px 0 0}.sourceitem dt,dialog dt{color:var(--muted)}.sourceitem dd,dialog dd{margin:0;overflow-wrap:anywhere}dialog{border:1px solid var(--stroke);border-radius:14px;background:#152337;color:var(--text);width:min(560px,calc(100% - 24px));padding:20px}dialog::backdrop{background:#050a14b0}.dialoghead{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.close{color:var(--muted);background:#243448;border:1px solid var(--stroke);border-radius:7px;min-width:35px;height:35px;font-size:20px}.detailgroup{margin:16px 0;border-top:1px solid var(--stroke);padding-top:16px}.footer{margin-top:13px;color:var(--muted);font-size:11px;display:flex;justify-content:space-between;gap:10px}.filter-note{font-size:11px;color:var(--muted);margin:0 0 10px}.nojs{margin:24px}
+@media(min-width:1450px){.main{padding:30px 32px}.chartwrap{height:190px}.metric{min-height:117px}.shell{grid-template-columns:230px minmax(0,1fr)}}
+@media(max-width:950px){.shell{grid-template-columns:1fr}aside{padding:12px 14px;gap:12px;border-right:0;border-bottom:1px solid var(--stroke)}.brand small,.asidefoot{display:none}nav{flex-direction:row;overflow:auto;gap:5px}nav button{white-space:nowrap;padding:9px 12px;min-height:40px}nav button[aria-current="page"]{box-shadow:inset 0 -3px var(--mint)}.main{padding:16px}.top-meta{align-items:flex-end}.row2{grid-template-columns:1fr 1fr}}
+@media(max-width:660px){.top{flex-direction:column;gap:6px}.top-meta{align-items:flex-start;text-align:left}.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.row2,.quality-grid,.source-grid{grid-template-columns:1fr}.filters .spacer{display:none}.field{flex:1 1 42%;min-width:125px}.btn{flex:1}.main{padding:12px}.metric .num{font-size:27px}.footer{flex-direction:column}.chartwrap{height:165px}.cardhead{flex-wrap:wrap}h1{font-size:25px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+[hidden]{display:none!important}
+.skip{position:absolute;top:8px;left:8px;z-index:5;padding:10px;background:var(--panel2);color:var(--mint);transform:translateY(-160%)}
+.skip:focus{transform:translateY(0)}
+input,select{min-height:42px}
+input:not([type=checkbox]){background:var(--panel2);border:1px solid var(--stroke);border-radius:8px;padding:8px;color:var(--text);font:inherit;min-width:0}
+input:focus-visible,select:focus-visible,button:focus-visible,[tabindex="0"]:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+input::placeholder{color:var(--muted)}
+.field input{width:100%}
+.filter-note{margin:-7px 0 11px;min-height:1em}
+.aviso{border:1px solid var(--stroke);padding:10px 12px;border-radius:8px;background:var(--panel);color:var(--text);margin:0 0 12px}
+.aviso.error{border-color:var(--red)}
+.etiqueta-actual{color:var(--mint);background:#173942;border-color:#37636d}
+.pending{background:#afbdd0}
+.segmentos{height:100%;display:flex;flex-direction:column;justify-content:flex-end}
+.segment{min-height:0;border-radius:0}
+.bar-total{color:var(--text);font-size:10px;text-align:center;margin-bottom:3px}
+.datos-grafico{color:var(--muted);font-size:11px;margin-top:3px}
+.datos-grafico summary{cursor:pointer;min-height:22px}
+.herramientas,.paginacion,.acciones{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 15px}
+.paginacion{justify-content:flex-end}
+.herramientas input[type=search]{flex:1 1 270px}
+.paginacion .btn{min-height:36px}
+.paginacion .btn:disabled,button:disabled{opacity:.55;cursor:default}
+.tablewrap{max-width:100%;overflow:auto}
+.tablewrap td button{max-width:100%;min-height:30px;text-align:left}
+td{vertical-align:middle}
+#content>.card,#content>.source-grid{margin-bottom:12px}
+.detalle-bloque{margin-top:16px}
+.source-grid{gap:12px}
+dialog{max-width:min(760px,calc(100vw - 24px));max-height:calc(100vh - 24px)}
+.declaracion{display:flex;align-items:center;gap:8px;min-height:42px}
+#importacion .btn{margin-top:8px}
+#detalle-titulo{overflow-wrap:anywhere}
+#detalle-cuerpo,#content,.sourceitem{min-width:0}
+@media(max-width:720px){.top-meta{align-items:flex-start;text-align:left}.paginacion .btn{flex:0 1 auto}.asidefoot{display:none}.tablewrap table{min-width:560px}}
+
+.top{flex-wrap:wrap}
+.top>div:first-child{flex:1 1 16rem;min-inline-size:0}
+.top-meta{max-inline-size:100%;min-inline-size:0;overflow-wrap:anywhere}
+.top-meta>*{max-inline-size:100%;white-space:normal}
+.main>.filters{inline-size:100%;min-inline-size:0}
+.filter-fields{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr));
+  align-items:end;
+  flex:1 1 44rem;
+  min-inline-size:0;
+  gap:10px;
+}
+.filter-fields>.field,.filter-fields select{min-inline-size:0;max-inline-size:100%}
+.filter-actions{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:flex-end;
+  gap:10px;
+  margin-inline-start:auto;
+  max-inline-size:100%;
+}
+.filter-actions>.btn{
+  flex:0 1 auto;
+  min-inline-size:0;
+  max-inline-size:100%;
+  min-block-size:42px;
+  block-size:auto;
+  padding-block:8px;
+  white-space:normal;
+}
+@media(max-width:660px){.top>div:first-child{flex-basis:auto}.filter-actions{justify-content:flex-start;margin-inline-start:0}}
+</style>
+</head>
+<body>
+<a class="skip" href="#page-title">Ir al contenido</a>
+<div class="shell">
+  <aside>
+    <div class="brand"><div class="logo" aria-hidden="true">⌁</div><div><strong>ETL CONTROL</strong><small>BI ANALYST WORKSTATION</small></div></div>
+    <nav aria-label="Secciones">
+      <button data-view="overview" aria-current="page"><span class="navmark" aria-hidden="true">◫</span> Resumen</button>
+      <button data-view="runs"><span class="navmark" aria-hidden="true">≡</span> Ejecuciones</button>
+      <button data-view="quality"><span class="navmark" aria-hidden="true">✓</span> Calidad</button>
+      <button data-view="incidents"><span class="navmark" aria-hidden="true">!</span> Incidencias</button>
+      <button data-view="sources"><span class="navmark" aria-hidden="true">◷</span> Fuentes y frescura</button>
+    </nav>
+    <div class="asidefoot"><strong id="modo-lateral">Historial local</strong><p id="origen-lateral"></p></div>
+  </aside>
+  <main class="main">
+    <header class="top">
+      <div><h1 id="page-title" tabindex="-1">Monitor ETL</h1><p class="sub" id="page-sub">Estado, calidad y excepciones de los procesos</p></div>
+      <div class="top-meta"><span class="tag" id="modo"></span><small id="corte"></small><small id="dispositivos"></small></div>
+    </header>
+    <div class="filters" role="group" aria-label="Filtros comunes">
+      <div class="filter-fields">
+        <div class="field"><label for="periodo">Periodo</label><select id="periodo">
+          <option value="7">Últimos 7 días</option><option value="14">Últimos 14 días</option>
+          <option value="30">Últimos 30 días</option><option value="custom">Rango personalizado</option>
+          <option value="all">Todo el historial disponible</option>
+        </select></div>
+        <div class="field fecha-campo" hidden><label for="desde">Desde</label><input id="desde" type="date"></div>
+        <div class="field fecha-campo" hidden><label for="hasta">Hasta</label><input id="hasta" type="date"></div>
+        <div class="field"><label for="dispositivo">Dispositivo</label><select id="dispositivo"></select></div>
+        <div class="field"><label for="proceso">Proceso</label><select id="proceso"></select></div>
+        <div class="field"><label for="estado">Estado</label><select id="estado"></select></div>
+      </div>
+      <div class="filter-actions">
+        <button type="button" class="btn" id="restablecer">Restablecer</button>
+        <button type="button" class="btn" id="importar">Importar JSON</button>
+        <button type="button" class="btn primary" id="exportar">Exportar</button>
+      </div>
+      <input type="file" id="archivos" accept=".json,application/json" multiple hidden>
+    </div>
+    <div class="filter-note" id="alcance"></div>
+    <p id="mensaje" class="aviso" role="status" hidden></p>
+    <noscript><p class="aviso">Activa JavaScript local para consultar el informe.</p></noscript>
+    <section id="content" aria-labelledby="page-title"></section>
+    <div class="footer"><span id="pie"></span><span>Europe/Madrid · Sin peticiones externas</span></div>
+  </main>
+</div>
+<dialog id="detalle" aria-labelledby="detalle-titulo">
+  <div class="dialoghead"><h2 id="detalle-titulo">Detalle de ejecución</h2><button class="close" type="button" data-close="detalle">Cerrar</button></div>
+  <div id="detalle-cuerpo"></div>
+</dialog>
+<dialog id="exportacion" aria-labelledby="exportacion-titulo">
+  <div class="dialoghead"><h2 id="exportacion-titulo">Exportar selección</h2><button class="close" type="button" data-close="exportacion">Cerrar</button></div>
+  <p class="muted">Los informes reflejan los filtros actuales. JSON v1 incluye cierres de un solo dispositivo y hasta 1.000 por parte.</p>
+  <div class="filters">
+    <div class="field"><label for="export-dispositivo">Dispositivo para JSON</label><select id="export-dispositivo"></select></div>
+    <div class="field"><label for="export-parte">Parte</label><select id="export-parte"></select></div>
+  </div>
+  <div class="acciones"><button class="btn primary" id="guardar-html">HTML portátil</button><button class="btn" id="guardar-json">JSON v1</button><button class="btn" id="guardar-csv">CSV para Excel</button></div>
+  <p id="export-nota" class="muted"></p>
+</dialog>
+<dialog id="importacion" aria-labelledby="importacion-titulo">
+  <div class="dialoghead"><h2 id="importacion-titulo">Importar JSON v1</h2><button class="close" type="button" data-close="importacion">Cerrar</button></div>
+  <p class="muted">Selecciona los informes locales. Las ejecuciones repetidas se contabilizan una sola vez.</p>
+  <label class="declaracion"><input id="import-datos-sinteticos" type="checkbox"> Los informes contienen datos sintéticos</label>
+  <button type="button" id="elegir-json" class="btn primary">Elegir archivos JSON</button>
+</dialog>
+<script type="application/json" id="instantanea">{"panel_version":1,"modo":"demo","capturado_utc":"2026-12-21T17:00:00.000Z","reportes":[{"schema_version":1,"informe_id":"638c5178-f72c-50b2-a34a-5a7289b14a18","dispositivo_id":"883fd7d2-1e70-570b-8368-e10efcbb31b2","generado_utc":"2026-12-21T17:00:00.000Z","ventana":{"desde_utc":"1970-01-01T00:00:00.000Z","hasta_utc":"9999-12-31T23:59:59.999Z","referencia":"resuelto_utc"},"intentos_por_estado":{"correcto":11,"advertencia":0,"fallido":0,"interrumpido":0},"ejecuciones":[{"ejecucion_id":"d251b6ba-e634-5c41-a619-51b9bc6a3fef","proceso_id":"csv_calidad","proceso_version":"2.2","politica_version":"1","origen_ref":"csv_local","etapa":"diagnostico","lote_id":"a0190ff3-80b7-55ee-a5f0-6e3825f2c150","intento":1,"reejecucion_de":null,"estado":"correcto","inicio_utc":"2026-12-21T16:58:00.000Z","fin_utc":"2026-12-21T16:58:00.000Z","resuelto_utc":"2026-12-21T16:58:00.000Z","ultima_actividad_utc":"2026-12-21T16:58:00.000Z","duracion_ms":1480,"serie_id":null,"ventana_inicio_utc":null,"ventana_fin_utc":null,"registros":{"leidos":1511,"aceptados":null,"rechazados":null,"omitidos":null},"controles":{"superados":3,"fallidos":0,"no_evaluados":0,"no_aplica":0},"incidencia_total":0,"incidencias":[],"metricas":[{"metrica_id":"excedentes_duplicados","ambito_id":"entrada","unidad":"filas","valor":1,"denominador":1511,"calidad_medicion":"medida","formula_version":"1","ventana_id":"lote_actual","porcentaje":"0.07"},{"metrica_id":"filas_mal_formadas","ambito_id":"entrada","unidad":"filas","valor":0,"denominador":1511,"calidad_medicion":"medida","formula_version":"1","ventana_id":"lote_actual","porcentaje":"0.00"},{"metrica_id":"nulos","ambito_id":"entrada","unidad":"celdas","valor":3,"denominador":1511,"calidad_medicion":"medida","formula_version":"1","ventana_id":"lote_actual","porcentaje":"0.20"}]},{"ejecucion_id":"a3880394-e49f-571c-875f-45d227c87bce","proceso_id":"csv_calidad","proceso_version":"2.2","politica_version":"1","origen_ref":"csv_local","etapa":"diagnostico","lote_id":"cb823ad4-7f03-5963-bee3-ed63d10ed093","intento":1,"reejecucion_de":null,"estado":"correcto","inicio_utc":"2026-12-20T16:59:00.000Z","fin_utc":"2026-12-20T16:59:00.000Z","resuelto_utc":"2026-12-20T16:59:00.000Z","ultima_actividad_utc":"2026-12-20T16:59:00.000Z","duracion_ms":940,"serie_id":null,"ventana_inicio_utc":null,"ventana_fin_utc":null,"registros":{"leidos":773,"aceptados":null,"rechazados":null,"omitidos":null},"controles":{"superados":3,"fallidos":0,"no_evaluados":0,"no_aplica":0},"incidencia_total":0,"incidencias":[],"metricas":[{"metrica_id":"excedentes_duplicados","ambito_id":"entrada","unidad":"filas","valor":1,"denominador":773,"calidad_medicion":"medida","formula_version":"1","ventana_id":"lote_actual","porcentaje":"0.13"},{"metrica_id":"filas_mal_formadas","ambito_id":"entrada","unidad":"filas","valor":0,"denominador":773,"calidad_medicion":"medida","formula_version":"1","ventana_id":"lote_actual","porcentaje":"0.00"},{"metrica_id":"nulos","ambito_id":"entrada","unidad":"celdas","valor":1,"denominador":773,"calidad_medicion":"medida","formula_version":"1","ventana_id":"lote_actual","porcentaje":"0.13"}]},{"ejecucion_id":"ce57228f-780b-5569-9be1-c3862ec72862","proceso_id":"secure_staging","proceso_version":"D1-1","politica_version":"1","origen_ref":"secure_etl_sintetico","etapa":"staging","lote_id":"67cfea4f-d8cb-561a-873c-07e54326728a","intento":1,"reejecucion_de":null,"estado":"correcto","inicio_utc":"2026-12-20T16:58:00.000Z","fin_utc":"2026-12-20T16:58:00.000Z","resuelto_utc":"2026-12-20T16:58:00.000Z","ultima_actividad_utc":"2026-12-20T16:58:00.000Z","duracion_ms":1570,"serie_id":null,"ventana_inicio_utc":null,"ventana_fin_utc":null,"registros":{"leidos":1634,"aceptados":1634,"rechazados":0,"omitidos":0},"controles":{"superados":7,"fallidos":0,"no_evaluados":0,"no_aplica":0},"incidencia_total":0,"incidencias":[],"metricas":[{"metrica_id":"antiguedad","ambito_id":"entrada","unidad":"s","valor":12720,"denominador":null,"calidad_medicion":"medida","formula_version":"1","ventana_id":"lote_actual","porcentaje":null},{"metrica_id":"conciliacion_diferencia","ambito_id":"entrada","unidad":"filas","valor":0,"denominador":null,"calidad_medicion":"medida","formula_version":"1","ventana_id":"lote_actual","porcentaje":null},{"metrica_id":"filas_rechazadas","ambito_id":"entrada","unidad":"filas","valor":0,"denominador":1634,"calidad_medicion":"medida","formula_version":"1","ventana_id":"lote_actual","porcentaje":"0.00"}]},{"ejecucion_id":"bc611499-c226-5c4b-b6d3-a9721f72dada","proceso_id":"secure_staging","proceso_version":"D1-1","politica_version":"1","origen_ref":"secure_etl_sintetico","etapa":"staging","lote_id":"9336198d-8c5c-5661-a6a4-5cfcee8eb7b8","intento":1,"reejecucion_de":null,"estado":"correcto","inicio_utc":"2026-12-19T16:59:00.000Z","fin_utc":"2026-12-19T16:59:00.000Z","resuelto_utc":"2026-12-19T16:59:00.000Z","ultima_actividad_utc":"2026-12-19T16:59:00.000Z","duracion_ms":1030,"serie_id":null,"ventana_inicio_utc":null,"ventana_fin_utc":null,"registros":{"leidos":896,"aceptados":896,"rechazados":0,"omitidos":0},"controles":{"superados":7,"fallidos":0,"no_evaluados":0,"no_aplica":0},"incidencia_total":0,"incidencias":[],"metricas":[{"metrica_id":"antiguedad","ambito_id":"entrada","unidad":"s","valor":12180,"denominador":null,"calidad_medicion":"medida","formula_version":"1","ventana_id":"lote_actual","porcentaje":null},{"metrica_id":"conciliacion_diferencia","ambito_id":"entrada","unidad":"filas","valor":0,"denominador":null,"calidad_medicion":"medida","formula_version":"1","ventana_id":"lote_actual","porcentaje":null},{"metrica_id":"filas_rechazadas","ambito_id":"entrada","unidad":"filas","valor":0,"denominador":896,"calidad_medicion":"medida","formula_version":"1","ventana_id":"lote_actual","porcentaje":"0.00"}]},{"ejecucion_id":"339843e5-3de4-59db-a493-9b8e2d3cfd76","proceso_id":"secure_staging","proceso_version":"D1-1","politica_version":"1","origen_ref":"secure_etl_sintetico","etapa":"staging","lote_id":"011e62bb-1e01-536c-966a-c26feaafe89f","intento":1,"reejecucion_de":null,"estado":"correcto","inicio_utc":"2026-12-19T16:58:00.000Z","fin_utc":"2026-12-19T16:58:00.000Z","resuelto_utc":"2026-12-19T16:58:00.000Z","ultima_actividad_utc":"2026-12-19T16:58:00.000Z","duracion_ms":1660,"serie_id":null,"ventana_inicio_utc":null,"ventana_fin_utc":null,"registros":{"leidos":1757,"aceptados":1757,"rechazados":0,"omitidos":0},"controles":{"superados":7,"fallidos":0,"no_evaluados":0,"no_aplica":0},"incidencia_total":0,"incidencias":[],"metricas":[{"metrica_id":"antiguedad","ambito_id":"entrada","unidad":"s","valor":12810,"denominador":null,"calidad_medicion":"medida","formula_version":"1","ventana_id":"lote_actual","porcentaje":null},{"metrica_id":"conciliacion_diferencia","ambito_id":"entrada","unidad":"filas","valor":0,"denominador":null,"calidad_medicion":"medida","formula_version":"1","ventana_id":"lote_actual","porcentaje":null},{"metrica_id":"filas_rechazadas","ambito_id":"entrada","unidad":"filas","valor":0,"denominador":1757,"calidad_medicion":"medida","formula_version":"1","ventana_id":"lote_actual","porcentaje":"0.00"}]},{"ejecucion_id":"22cfbbbe-4fe3-51ba-a28a-b7fc067ba104","proceso_id":"secure_staging","proceso_version":"D1-1","politica_version":"1","origen_ref":"secure_etl_sintetico","etapa":"staging","lote_id":"a1094bb8-8290-5ba3-8c8c-1382ea084d3f","intento":1,"reejecucion_de":null,"estado":"correcto","inicio_utc":"2026-12-18T16:59:00.000Z","fin_utc":"2026-12-18T16:59:00.000Z","resuelto_utc":"2026-12-18T16:59:00.000Z","ultima_actividad_utc":"2026-12-18T16:59:00.000Z","duracion_ms":1120,"serie_id":null,"ventana_inicio_utc":null,"ventana_fin_utc":null,"registros":{"leidos":1019,"aceptados":1019,"rechazados":0,"omitidos":0},"controles":{"superados":7,"fallidos":0,"no_evaluados":0,"no_aplica":0},"incidencia_total":0,"incidencias":[],"metricas":[{"metrica_id":"antiguedad","ambito_id":"entrada","unidad":"s","valor":12270,"denominador":null,"calidad_medicion":"medida","formula_version":"1","ventana_id":"lote_actual","porcentaje":null},{"metrica_id":"conciliacion_diferencia","ambito_id":"entrada","unidad":"filas","valor":0,"denominador":null,"calidad_medicion":"medida","formula_version":"1","ventana_id":"lote_actual","porcentaje":null},{"metrica_id":"filas_rechazadas","ambito_id":"entrada","unidad":"filas","valor":0,"denominador":1019,"calidad_medicion":"medida","formula_version":"1","ventana_id":"lote_actual","porcentaje":"0.00"}]},{"ejecucion_id":"32410270-bff0-5c16-b320-560627c1f0cd","proceso_id":"csv_calidad","proceso_version":"2.2","politica_version":"1","origen_ref":"csv_local","etapa":"diagnostico","lote_id":"fc68a44f-15e7-5141-b1e4-e3b9fe109109","intento":1,"reejecucion_de":null,"estado":"correcto","inicio_utc":"2026-12-18T16:58:00.000Z","fin_utc":"2026-12-18T16:58:00.000Z","resuelto_utc":"2026-12-18T16:58:00.000Z","ultima_actividad_utc":"2026-12-18T16:58:00.000Z","duracion_ms":1750,"serie_id":null,"ventana_inicio_utc":null,"ventana_fin_utc":null,"registros":{"leidos":1880,"aceptados":null,"rechazados":null,"omitidos":null},"controles":{"superados":3,"fallidos":0,"no_evaluados":0,"no_aplica":0},"incidencia_total":0,"incidencias":[],"metricas":[{"metrica_id":"excedentes_duplicados","ambito_id":"entrada","unidad":"filas","valor":0,"denominador":1880,"calidad_medicion":"medida","formula_version":"1","ventana_id":"lote_actual","porcentaje":"0.00"},{"metrica_id":"filas_mal_formadas","ambito_id":"entrada","unidad":"filas","valor":0,"denominador":1880,"calidad_medicion":"medida","formula_version":"1","ventana_id":"lote_actual","porcentaje":"0.00"},{"metrica_id":"nulos","ambito_id":"entrada","unidad":"celdas","valor":2,"denominador":1880,"calidad_medicion":"medida","formula_version":"1","ventana_id":"lote_actual","porcentaje":"0.11"}]},{"ejecucion_id":"d4de9a2c-7126-50cb-a1e7-71463b61f5bd","proceso_id":"csv_calidad","proceso_version":"2.2","politica_version":"1","origen_ref":"csv_local","etapa":"diagnostico","lote_id":"6c7e425c-aef6-5193-a24b-91bffc44ec7b","intento":1,"reejecucion_de":null,"estado":"correcto","inicio_utc":"2026-12-17T16:59:00.000Z","fin_utc":"2026-12-17T16:59:00.000Z","resuelto_utc":"2026-12-17T16:59:00.000Z","ultima_actividad_utc":"2026-12-17T16:59:00.000Z","duracion_ms":1210,"serie_id":null,"ventana_inicio_utc":null,"ventana_fin_utc":null,"registros":{"leidos":1142,"aceptados":null,"rechazados":null,"omitidos":null},"controles":{"superados":3,"fallidos":0,"no_evaluados":0,"no_aplica":0},"incidencia_total":0,"incidencias":[],"metricas":[{"metrica_id":"excedentes_duplicados","ambito_id":"entrada","unidad":"filas","valor":0,"denominador":1142,"calidad_medicion":"medida","formula_version":"1","ventana_id":"lote_actual","porcentaje":"0.00"},{"metrica_id":"filas_mal_formadas","ambito_id":"entrada","unidad":"filas","valor":0,"denominador":1142,"calidad_medicion":"medida","formula_version":"1","ventana_id":"lote_actual","porcentaje":"0.00"},{"metrica_id":"nulos","ambito_id":"entrada","unidad":"celdas","valor":0,"denominador":1142,"calidad_medicion":"medida","formula_version":"1","ventana_id":"lote_actual","porcentaje":"0.00"}]},{"ejecucion_id":"a67fdfd1-9f43-508b-8a91-2974568e178b","proceso_id":"secure_staging","proceso_version":"D1-1","politica_version":"1","origen_ref":"secure_etl_sintetico","etapa":"staging","lote_id":"3de8c53a-1c08-5ded-9993-c39632e1fc6d","intento":1,"reejecucion_de":null,"estado":"correcto","inicio_utc":"2026-12-17T16:58:00.000Z","fin_utc":"2026-12-17T16:58:00.000Z","resuelto_utc":"2026-12-17T16:58:00.000Z","ultima_actividad_utc":"2026-12-17T16:58:00.000Z","duracion_ms":1840,"serie_id":null,"ventana_inicio_utc":null,"ventana_fin_utc":null,"registros":{"leidos":2003,"aceptados":2003,"rechazados":0,"omitidos":0},"controles":{"superados":7,"fallidos":0,"no_evaluados":0,"no_aplica":0},"incidencia_total":0,"incidencias":[],"metricas":[{"metrica_id":"antiguedad","ambito_id":"entrada","unidad":"s","valor":12990,"denominador":null,"calidad_medicion":"medida","formula_version":"1","ventana_id":"lote_actual","porcentaje":null},{"metrica_id":"conciliacion_diferencia","ambito_id":"entrada","unidad":"filas","valor":0,"denominador":null,"calidad_medicion":"medida","formula_version":"1","ventana_id":"lote_actual","porcentaje":null},{"metrica_id":"filas_rechazadas","ambito_id":"entrada","unidad":"filas","valor":0,"denominador":2003,"calidad_medicion":"medida","formula_version":"1","ventana_id":"lote_actual","porcentaje":"0.00"}]},{"ejecucion_id":"22dec33a-5445-5b8a-b747-3970509c2b74","proceso_id":"secure_staging","proceso_version":"D1-1","politica_version":"1","origen_ref":"secure_etl_sintetico","etapa":"staging","lote_id":"68a9f9e8-8266-5d2a-97d1-47fdabcb8eb9","intento":1,"reejecucion_de":null,"estado":"correcto","inicio_utc":"2026-12-16T16:59:00.000Z","fin_utc":"2026-12-16T16:59:00.000Z","resuelto_utc":"2026-12-16T16:59:00.000Z","ultima_actividad_utc":"2026-12-16T16:59:00.000Z","duracion_ms":1300,"serie_id":null,"ventana_inicio_utc":null,"ventana_fin_utc":null,"registros":{"leidos":1265,"aceptados":1265,"rechazados":0,"omitidos":0},"controles":{"superados":7,"fallidos":0,"no_evaluados":0,"no_aplica":0},"incidencia_total":0,"incidencias":[],"metricas":[{"metrica_id":"antiguedad","ambito_id":"entrada","unidad":"s","valor":12450,"denominador":null,"calidad_medicion":"medida","formula_version":"1","ventana_id":"lote_actual","porcentaje":null},{"metrica_id":"conciliacion_diferencia","ambito_id":"entrada","unidad":"filas","valor":0,"denominador":null,"calidad_medicion":"medida","formula_version":"1","ventana_id":"lote_actual","porcentaje":null},{"metrica_id":"filas_rechazadas","ambito_id":"entrada","unidad":"filas","valor":0,"denominador":1265,"calidad_medicion":"medida","formula_version":"1","ventana_id":"lote_actual","porcentaje":"0.00"}]},{"ejecucion_id":"8c77d3f8-df48-5833-8230-813988ddaffd","proceso_id":"secure_staging","proceso_version":"D1-1","politica_version":"1","origen_ref":"secure_etl_sintetico","etapa":"staging","lote_id":"71883707-c436-51c1-96f5-578778b1921e","intento":1,"reejecucion_de":null,"estado":"correcto","inicio_utc":"2026-12-15T16:59:00.000Z","fin_utc":"2026-12-15T16:59:00.000Z","resuelto_utc":"2026-12-15T16:59:00.000Z","ultima_actividad_utc":"2026-12-15T16:59:00.000Z","duracion_ms":1390,"serie_id":null,"ventana_inicio_utc":null,"ventana_fin_utc":null,"registros":{"leidos":1388,"aceptados":1388,"rechazados":0,"omitidos":0},"controles":{"superados":7,"fallidos":0,"no_evaluados":0,"no_aplica":0},"incidencia_total":0,"incidencias":[],"metricas":[{"metrica_id":"antiguedad","ambito_id":"entrada","unidad":"s","valor":12540,"denominador":null,"calidad_medicion":"medida","formula_version":"1","ventana_id":"lote_actual","porcentaje":null},{"metrica_id":"conciliacion_diferencia","ambito_id":"entrada","unidad":"filas","valor":0,"denominador":null,"calidad_medicion":"medida","formula_version":"1","ventana_id":"lote_actual","porcentaje":null},{"metrica_id":"filas_rechazadas","ambito_id":"entrada","unidad":"filas","valor":0,"denominador":1388,"calidad_medicion":"medida","formula_version":"1","ventana_id":"lote_actual","porcentaje":"0.00"}]}]},{"schema_version":1,"informe_id":"367e281d-1ed1-59d7-a622-dc1063175a26","dispositivo_id":"c7b2c326-799e-5ebf-b54b-c52dd8438b95","generado_utc":"2026-12-21T17:00:00.000Z","ventana":{"desde_utc":"1970-01-01T00:00:00.000Z","hasta_utc":"9999-12-31T23:59:59.999Z","referencia":"resuelto_utc"},"intentos_por_estado":{"correcto":2,"advertencia":2,"fallido":2,"interrumpido":1},"ejecuciones":[{"ejecucion_id":"5592a97d-d784-5121-8ddd-8405ceb0a44c","proceso_id":"csv_calidad","proceso_version":"2.2","politica_version":"1","origen_ref":"csv_local","etapa":"diagnostico","lote_id":"6bfdc6a5-0ff4-5430-821f-46cddf402e71","intento":1,"reejecucion_de":null,"estado":"correcto","inicio_utc":"2026-12-21T16:58:00.000Z","fin_utc":"2026-12-21T16:58:00.000Z","resuelto_utc":"2026-12-21T16:58:00.000Z","ultima_actividad_utc":"2026-12-21T16:58:00.000Z","duracion_ms":2560,"serie_id":null,"ventana_inicio_utc":null,"ventana_fin_utc":null,"registros":{"leidos":2987,"aceptados":null,"rechazados":null,"omitidos":null},"controles":{"superados":3,"fallidos":0,"no_evaluados":0,"no_aplica":0},"incidencia_total":0,"incidencias":[],"metricas":[{"metrica_id":"excedentes_duplicados","ambito_id":"entrada","unidad":"filas","valor":1,"denominador":2987,"calidad_medicion":"medida","formula_version":"1","ventana_id":"lote_actual","porcentaje":"0.03"},{"metrica_id":"filas_mal_formadas","ambito_id":"entrada","unidad":"filas","valor":0,"denominador":2987,"calidad_medicion":"medida","formula_version":"1","ventana_id":"lote_actual","porcentaje":"0.00"},{"metrica_id":"nulos","ambito_id":"entrada","unidad":"celdas","valor":3,"denominador":2987,"calidad_medicion":"medida","formula_version":"1","ventana_id":"lote_actual","porcentaje":"0.10"}]},{"ejecucion_id":"8e0d92ce-9e5e-51af-87eb-69710ed078fe","proceso_id":"secure_staging","proceso_version":"D1-1","politica_version":"1","origen_ref":"secure_etl_sintetico","etapa":"staging","lote_id":"a54b2bc3-3fbb-5a24-bbc5-9e1d2ece6c2c","intento":1,"reejecucion_de":null,"estado":"correcto","inicio_utc":"2026-12-20T16:58:00.000Z","fin_utc":"2026-12-20T16:58:00.000Z","resuelto_utc":"2026-12-20T16:58:00.000Z","ultima_actividad_utc":"2026-12-20T16:58:00.000Z","duracion_ms":2650,"serie_id":null,"ventana_inicio_utc":null,"ventana_fin_utc":null,"registros":{"leidos":3110,"aceptados":3110,"rechazados":0,"omitidos":0},"controles":{"superados":7,"fallidos":0,"no_evaluados":0,"no_aplica":0},"incidencia_total":0,"incidencias":[],"metricas":[{"metrica_id":"antiguedad","ambito_id":"entrada","unidad":"s","valor":13800,"denominador":null,"calidad_medicion":"medida","formula_version":"1","ventana_id":"lote_actual","porcentaje":null},{"metrica_id":"conciliacion_diferencia","ambito_id":"entrada","unidad":"filas","valor":0,"denominador":null,"calidad_medicion":"medida","formula_version":"1","ventana_id":"lote_actual","porcentaje":null},{"metrica_id":"filas_rechazadas","ambito_id":"entrada","unidad":"filas","valor":0,"denominador":3110,"calidad_medicion":"medida","formula_version":"1","ventana_id":"lote_actual","porcentaje":"0.00"}]},{"ejecucion_id":"2096b45c-e352-5209-8760-26475df94d72","proceso_id":"secure_staging","proceso_version":"D1-1","politica_version":"1","origen_ref":"secure_etl_sintetico","etapa":"staging","lote_id":"094f7176-ade4-51d0-a5be-b29a8ddde19a","intento":1,"reejecucion_de":null,"estado":"advertencia","inicio_utc":"2026-12-19T16:59:00.000Z","fin_utc":"2026-12-19T16:59:00.000Z","resuelto_utc":"2026-12-19T16:59:00.000Z","ultima_actividad_utc":"2026-12-19T16:59:00.000Z","duracion_ms":2110,"serie_id":null,"ventana_inicio_utc":null,"ventana_fin_utc":null,"registros":{"leidos":2372,"aceptados":2369,"rechazados":3,"omitidos":0},"controles":{"superados":6,"fallidos":1,"no_evaluados":0,"no_aplica":0},"incidencia_total":1,"incidencias":[{"regla_id":"nulos_csv","ambito_id":"entrada","gravedad":"advertencia","cantidad":1}],"metricas":[{"metrica_id":"antiguedad","ambito_id":"entrada","unidad":"s","valor":13260,"denominador":null,"calidad_medicion":"medida","formula_version":"1","ventana_id":"lote_actual","porcentaje":null},{"metrica_id":"conciliacion_diferencia","ambito_id":"entrada","unidad":"filas","valor":0,"denominador":null,"calidad_medicion":"medida","formula_version":"1","ventana_id":"lote_actual","porcentaje":null},{"metrica_id":"filas_rechazadas","ambito_id":"entrada","unidad":"filas","valor":3,"denominador":2372,"calidad_medicion":"medida","formula_version":"1","ventana_id":"lote_actual","porcentaje":"0.13"}]},{"ejecucion_id":"b410b8e0-66f4-523e-a34f-598ee0d38def","proceso_id":"secure_staging","proceso_version":"D1-1","politica_version":"1","origen_ref":"secure_etl_sintetico","etapa":"staging","lote_id":"6a2b6c5a-3d07-55d8-bc1e-8296a4274597","intento":1,"reejecucion_de":null,"estado":"advertencia","inicio_utc":"2026-12-18T16:59:00.000Z","fin_utc":"2026-12-18T16:59:00.000Z","resuelto_utc":"2026-12-18T16:59:00.000Z","ultima_actividad_utc":"2026-12-18T16:59:00.000Z","duracion_ms":2200,"serie_id":null,"ventana_inicio_utc":null,"ventana_fin_utc":null,"registros":{"leidos":2495,"aceptados":2491,"rechazados":4,"omitidos":0},"controles":{"superados":6,"fallidos":1,"no_evaluados":0,"no_aplica":0},"incidencia_total":1,"incidencias":[{"regla_id":"nulos_csv","ambito_id":"entrada","gravedad":"advertencia","cantidad":1}],"metricas":[{"metrica_id":"antiguedad","ambito_id":"entrada","unidad":"s","valor":13350,"denominador":null,"calidad_medicion":"medida","formula_version":"1","ventana_id":"lote_actual","porcentaje":null},{"metrica_id":"conciliacion_diferencia","ambito_id":"entrada","unidad":"filas","valor":0,"denominador":null,"calidad_medicion":"medida","formula_version":"1","ventana_id":"lote_actual","porcentaje":null},{"metrica_id":"filas_rechazadas","ambito_id":"entrada","unidad":"filas","valor":4,"denominador":2495,"calidad_medicion":"medida","formula_version":"1","ventana_id":"lote_actual","porcentaje":"0.16"}]},{"ejecucion_id":"5c2f7aa1-5d5a-5125-886a-08aaa509af20","proceso_id":"csv_calidad","proceso_version":"2.2","politica_version":"1","origen_ref":"csv_local","etapa":"diagnostico","lote_id":"e9ffdf64-442b-5872-bb99-a6debdb3d74e","intento":1,"reejecucion_de":null,"estado":"fallido","inicio_utc":"2026-12-17T16:59:00.000Z","fin_utc":"2026-12-17T16:59:00.000Z","resuelto_utc":"2026-12-17T16:59:00.000Z","ultima_actividad_utc":"2026-12-17T16:59:00.000Z","duracion_ms":2290,"serie_id":null,"ventana_inicio_utc":null,"ventana_fin_utc":null,"registros":{"leidos":null,"aceptados":null,"rechazados":null,"omitidos":null},"controles":{"superados":0,"fallidos":1,"no_evaluados":null,"no_aplica":null},"incidencia_total":1,"incidencias":[{"regla_id":"C01","ambito_id":"entrada","gravedad":"bloqueante","cantidad":1}],"metricas":[]},{"ejecucion_id":"f82583a0-5e38-5f58-aac3-4dec60b169bb","proceso_id":"secure_staging","proceso_version":"D1-1","politica_version":"1","origen_ref":"secure_etl_sintetico","etapa":"staging","lote_id":"7877ec2f-2273-5abb-a4bd-ea39f5240e71","intento":1,"reejecucion_de":null,"estado":"fallido","inicio_utc":"2026-12-16T16:59:00.000Z","fin_utc":"2026-12-16T16:59:00.000Z","resuelto_utc":"2026-12-16T16:59:00.000Z","ultima_actividad_utc":"2026-12-16T16:59:00.000Z","duracion_ms":2380,"serie_id":null,"ventana_inicio_utc":null,"ventana_fin_utc":null,"registros":{"leidos":null,"aceptados":null,"rechazados":null,"omitidos":null},"controles":{"superados":0,"fallidos":1,"no_evaluados":null,"no_aplica":null},"incidencia_total":1,"incidencias":[{"regla_id":"C01","ambito_id":"entrada","gravedad":"bloqueante","cantidad":1}],"metricas":[]},{"ejecucion_id":"63311626-af6f-529e-9e5d-c533aeb9d35d","proceso_id":"secure_staging","proceso_version":"D1-1","politica_version":"1","origen_ref":"secure_etl_sintetico","etapa":"staging","lote_id":"f7429cfd-f714-584e-aa17-7357cafd1e42","intento":1,"reejecucion_de":null,"estado":"interrumpido","inicio_utc":"2026-12-15T16:59:00.000Z","fin_utc":null,"resuelto_utc":"2026-12-15T16:59:00.000Z","ultima_actividad_utc":"2026-12-15T16:59:00.000Z","duracion_ms":null,"serie_id":null,"ventana_inicio_utc":null,"ventana_fin_utc":null,"registros":{"leidos":null,"aceptados":null,"rechazados":null,"omitidos":null},"controles":{"superados":null,"fallidos":null,"no_evaluados":null,"no_aplica":null},"incidencia_total":1,"incidencias":[{"regla_id":"hallazgo_etl","ambito_id":"entrada","gravedad":"bloqueante","cantidad":1}],"metricas":[]}]}],"abiertas":[{"dispositivo_id":"883fd7d2-1e70-570b-8368-e10efcbb31b2","registrado_utc":"2026-12-21T16:59:00.000Z","ejecucion":{"ejecucion_id":"61bb28cf-3c38-547f-8c39-40a179a9eb92","proceso_id":"secure_staging","proceso_version":"D1-1","politica_version":"1","origen_ref":"secure_etl_sintetico","etapa":"staging","lote_id":"863a7022-c05d-56b9-a193-ec00f707d8ec","intento":1,"reejecucion_de":null,"estado":"pendiente","inicio_utc":null,"fin_utc":null,"resuelto_utc":null,"ultima_actividad_utc":null,"duracion_ms":null,"serie_id":null,"ventana_inicio_utc":null,"ventana_fin_utc":null,"registros":{"leidos":null,"aceptados":null,"rechazados":null,"omitidos":null},"controles":{"superados":null,"fallidos":null,"no_evaluados":null,"no_aplica":null},"incidencia_total":null,"incidencias":[],"metricas":[]}},{"dispositivo_id":"c7b2c326-799e-5ebf-b54b-c52dd8438b95","registrado_utc":"2026-12-21T16:59:00.000Z","ejecucion":{"ejecucion_id":"23a56203-ee42-5a2c-be4a-d4a7453fccb7","proceso_id":"secure_staging","proceso_version":"D1-1","politica_version":"1","origen_ref":"secure_etl_sintetico","etapa":"staging","lote_id":"7212f60c-7b9a-585c-8748-5c53c486ec66","intento":1,"reejecucion_de":null,"estado":"pendiente","inicio_utc":null,"fin_utc":null,"resuelto_utc":null,"ultima_actividad_utc":null,"duracion_ms":null,"serie_id":null,"ventana_inicio_utc":null,"ventana_fin_utc":null,"registros":{"leidos":null,"aceptados":null,"rechazados":null,"omitidos":null},"controles":{"superados":null,"fallidos":null,"no_evaluados":null,"no_aplica":null},"incidencia_total":null,"incidencias":[],"metricas":[]}},{"dispositivo_id":"c7b2c326-799e-5ebf-b54b-c52dd8438b95","registrado_utc":"2026-12-20T16:59:00.000Z","ejecucion":{"ejecucion_id":"96350137-90bf-5b9c-a595-08def61743c2","proceso_id":"csv_calidad","proceso_version":"2.2","politica_version":"1","origen_ref":"csv_local","etapa":"diagnostico","lote_id":"a3dbe455-9df2-5d9e-8e79-d86058b6cb1e","intento":1,"reejecucion_de":null,"estado":"en_ejecucion","inicio_utc":"2026-12-20T16:59:00.000Z","fin_utc":null,"resuelto_utc":null,"ultima_actividad_utc":"2026-12-20T16:59:00.000Z","duracion_ms":null,"serie_id":null,"ventana_inicio_utc":null,"ventana_fin_utc":null,"registros":{"leidos":null,"aceptados":null,"rechazados":null,"omitidos":null},"controles":{"superados":null,"fallidos":null,"no_evaluados":null,"no_aplica":null},"incidencia_total":null,"incidencias":[],"metricas":[]}}],"dispositivo_id":"883fd7d2-1e70-570b-8368-e10efcbb31b2","parcial":false,"sintetica":true,"configurada":true,"alias_dispositivo":{"883fd7d2-1e70-570b-8368-e10efcbb31b2":"Windows (demo)","c7b2c326-799e-5ebf-b54b-c52dd8438b95":"Android (demo)"}}</script>
+<script>"use strict";
+(() => {
+  const estados = ["correcto", "advertencia", "fallido", "interrumpido", "en_ejecucion", "pendiente"];
+  const terminales = estados.slice(0, 4);
+  const etiquetas = Object.fromEntries(estados.map((x, i) => [x,
+    ["Correcto", "Advertencia", "Fallido", "Interrumpido", "En ejecución", "Pendiente"][i]]));
+  const procesos = { csv_calidad: "Calidad CSV", secure_staging: "SECURE ETL · Staging",
+    secure_f: "SECURE ETL · Fase F" };
+  const contratos = {
+    csv_calidad: ["2.2", "csv_local", "diagnostico"],
+    secure_staging: ["D1-1", "secure_etl_sintetico", "staging"],
+    secure_f: ["F-1", "secure_etl_f_sintetico", "conciliacion"]
+  };
+  const magnitudes = {
+    filas_mal_formadas: ["filas", "Filas mal formadas"],
+    nulos: ["celdas", "Nulos"], clave_incompleta: ["filas", "Claves incompletas"],
+    grupos_duplicados: ["claves", "Grupos duplicados"],
+    filas_en_grupos_duplicados: ["filas", "Filas en grupos duplicados"],
+    excedentes_duplicados: ["filas", "Excedentes duplicados"],
+    filas_rechazadas: ["filas", "Filas rechazadas"], filas_repetidas: ["filas", "Filas repetidas"],
+    filas_obsoletas: ["filas", "Filas obsoletas"], filas_posteriores: ["filas", "Filas posteriores"],
+    valores_invalidos: ["filas", "Valores inválidos"],
+    referencias_huerfanas: ["filas", "Referencias huérfanas"],
+    conciliacion_diferencia: ["filas", "Diferencia de conciliación"],
+    controles_fallidos: ["controles", "Controles fallidos"], antiguedad: ["s", "Antigüedad del dato"],
+    volumen_base: ["filas", "Volumen base comparable"], variacion_volumen: ["filas", "Variación de volumen"],
+    rendimiento_extremo_a_extremo: ["filas", "Rendimiento extremo a extremo"]
+  };
+  const reglas = {
+    estructura_csv: "Estructura CSV", nulos_csv: "Nulos", duplicados_csv: "Duplicados",
+    entrada_invalida: "Entrada no disponible o inválida", entrada_cambiada: "Entrada modificada",
+    limite_entrada: "Límite de entrada", limite_tiempo: "Tiempo agotado",
+    adaptador_incompatible: "Adaptador incompatible", resumen_incompatible: "Resumen incompatible",
+    hallazgo_etl: "Hallazgo del ETL", reenvio_sin_identidad: "Reenvío sin identidad comprobada",
+    telemetria_ausente: "Medición no disponible", error_adaptador: "Error de procesamiento",
+    C01: "Conciliación de recepción", C02: "Conciliación de facturación", C03: "Conciliación de deuda",
+    C04: "Conciliación de cartera", C05: "Asignación de tesorería", C06: "Cierre diario", C07: "Importes sin asignar",
+    C08: "Conciliación de inventario"
+  };
+  const mxEntradas = 10000;
+  const mxBytes = 32 * 1024 * 1024;
+  const clavesRegistro = ["leidos", "aceptados", "rechazados", "omitidos"];
+  const clavesControl = ["superados", "fallidos", "no_evaluados", "no_aplica"];
+  const tiempos = ["inicio_utc", "fin_utc", "resuelto_utc", "ultima_actividad_utc"];
+  const opVentana = ["serie_id", "ventana_inicio_utc", "ventana_fin_utc"];
+  const runCampos = ["ejecucion_id", "proceso_id", "proceso_version", "politica_version", "origen_ref",
+    "etapa", "lote_id", "intento", "reejecucion_de", "estado", ...tiempos, "duracion_ms",
+    "registros", "controles", "incidencia_total", "incidencias", "metricas"];
+  const severidades = ["bloqueante", "advertencia", "informativa"];
+  const own = (o, k) => Object.hasOwn(o, k);
+  const exigir = (ok, codigo = "contrato") => { if (!ok) throw new Error(codigo); };
+  function forma(obj, campos, opcionales = []) {
+    exigir(obj && typeof obj === "object" && !Array.isArray(obj));
+    const permitidas = new Set([...campos, ...opcionales]);
+    exigir(campos.every(k => own(obj, k)) && Object.keys(obj).every(k => permitidas.has(k)));
+  }
+  const uuid = x => typeof x === "string" && /^[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}$/.test(x);
+  const numero = (x, signed = false) => Number.isSafeInteger(x) && (signed || x >= 0);
+  const opcional = (x, fn) => x === null || fn(x);
+  const fecha = x => typeof x === "string" && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/.test(x)
+    && Number.isFinite(Date.parse(x)) && new Date(x).toISOString() === x;
+  const ambito = x => typeof x === "string" && /^(entrada|ejecucion|campo_(0[1-9]|1[0-6]))$/.test(x);
+  const decimal = x => typeof x === "string" && /^-?(?:0|[1-9]\d{0,18})\.\d{2}$/.test(x);
+  function parsear(texto) {
+    exigir(typeof texto === "string" && texto.length <= mxBytes, "tamano");
+    let resultado;
+    try { resultado = JSON.parse(texto); } catch { throw new Error("json"); }
+    let i = 0;
+    const espacio = () => { while (/[ \n\t\r]/.test(texto.charAt(i)) && i < texto.length) i++; };
+    function cadena() {
+      const inicio = i++;
+      while (texto.charAt(i) !== '"') {
+        if (texto.charAt(i) === "\\") i++;
+        i++;
+      }
+      i++;
+      return texto.slice(inicio, i);
+    }
+    function recorrer(nivel) {
+      exigir(nivel <= 12, "contrato");
+      espacio();
+      const token = texto[i];
+      if (token === '"') { cadena(); return; }
+      if (token !== "{" && token !== "[") {
+        while (i < texto.length && !/[,}\]\s]/.test(texto[i])) i++;
+        return;
+      }
+      const objeto = token === "{";
+      const fin = objeto ? "}" : "]";
+      const vistas = objeto ? new Set() : null;
+      i++;
+      espacio();
+      while (texto[i] !== fin) {
+        if (objeto) {
+          const nombre = JSON.parse(cadena());
+          exigir(!vistas.has(nombre), "duplicado");
+          vistas.add(nombre);
+          espacio(); i++;
+        }
+        recorrer(nivel + 1);
+        espacio();
+        if (texto[i] === ",") { i++; espacio(); }
+      }
+      i++;
+    }
+    recorrer(0);
+    return resultado;
+  }
+  function decimalExacto(n, d, multiplicador = 100) {
+    if (n === null || d === null || BigInt(d) === 0n) return null;
+    const numerador = BigInt(n);
+    const base = BigInt(d);
+    const escalado = ((numerador < 0n ? -numerador : numerador) * BigInt(100 * multiplicador) * 2n + base) / (base * 2n);
+    return `${numerador < 0n ? "-" : ""}${escalado / 100n}.${String(escalado % 100n).padStart(2, "0")}`;
+  }
+  function corrida(r, abierta = false) {
+    forma(r, runCampos, opVentana);
+    exigir(uuid(r.ejecucion_id) && uuid(r.lote_id) && opcional(r.reejecucion_de, uuid) &&
+      numero(r.intento) && r.intento > 0 && (r.intento === 1) === (r.reejecucion_de === null) &&
+      r.reejecucion_de !== r.ejecucion_id);
+    exigir(own(contratos, r.proceso_id) &&
+      [r.proceso_version, r.origen_ref, r.etapa].every((v, i) => v === contratos[r.proceso_id][i]) &&
+      r.politica_version === "1");
+    exigir((abierta ? estados.slice(4) : terminales).includes(r.estado));
+    exigir(tiempos.every(k => opcional(r[k], fecha)) && opcional(r.duracion_ms, numero));
+    if (abierta) {
+      exigir(r.fin_utc === null && r.resuelto_utc === null && r.duracion_ms === null &&
+        (r.estado === "pendiente") === (r.inicio_utc === null));
+    } else {
+      exigir(r.inicio_utc !== null && r.resuelto_utc !== null &&
+        (r.estado === "interrumpido" || r.fin_utc !== null) &&
+        (r.fin_utc !== null || r.duracion_ms === null));
+    }
+    const [serie, desde, hasta] = opVentana.map(k => r[k] ?? null);
+    exigir(opcional(serie, uuid) && opcional(desde, fecha) && opcional(hasta, fecha) &&
+      (desde === null) === (hasta === null) && (desde === null ? serie === null : desde < hasta));
+    forma(r.registros, clavesRegistro);
+    forma(r.controles, clavesControl);
+    exigir([...Object.values(r.registros), ...Object.values(r.controles), r.incidencia_total]
+      .every(x => opcional(x, numero)));
+    const { leidos, aceptados, rechazados, omitidos } = r.registros;
+    const cifras = [aceptados, rechazados, omitidos];
+    const suma = cifras.reduce((a, x) => a + BigInt(x ?? 0), 0n);
+    exigir(leidos === null || (suma <= BigInt(leidos) &&
+      (cifras.includes(null) || suma === BigInt(leidos))));
+
+    exigir(Array.isArray(r.incidencias) && r.incidencias.length <= 60 &&
+      Array.isArray(r.metricas) && r.metricas.length <= 80);
+    const inc = new Set();
+    let total = 0n;
+    for (const x of r.incidencias) {
+      forma(x, ["regla_id", "ambito_id", "gravedad", "cantidad"]);
+      exigir(own(reglas, x.regla_id) && ambito(x.ambito_id) && severidades.includes(x.gravedad) &&
+        numero(x.cantidad) && x.cantidad > 0);
+      const k = [x.regla_id, x.ambito_id, x.gravedad].join(":");
+      exigir(!inc.has(k), "duplicado"); inc.add(k);
+      total += BigInt(x.cantidad);
+    }
+    exigir(r.incidencia_total === null || total === BigInt(r.incidencia_total));
+    const met = new Set();
+    const porcentuales = ["filas_mal_formadas", "nulos", "clave_incompleta", "filas_en_grupos_duplicados",
+      "excedentes_duplicados", "filas_rechazadas", "valores_invalidos", "referencias_huerfanas",
+      "controles_fallidos", "variacion_volumen"];
+    for (const m of r.metricas) {
+      forma(m, ["metrica_id", "ambito_id", "unidad", "valor", "denominador", "calidad_medicion",
+        "formula_version", "ventana_id", "porcentaje"], ["filas_por_segundo"]);
+      const signed = ["conciliacion_diferencia", "variacion_volumen"].includes(m.metrica_id);
+      exigir(own(magnitudes, m.metrica_id) && m.unidad === magnitudes[m.metrica_id][0] &&
+        ambito(m.ambito_id) && m.formula_version === "1" && m.ventana_id === "lote_actual" &&
+        opcional(m.denominador, numero) && opcional(m.porcentaje, decimal));
+      exigir(m.calidad_medicion === "medida" ? numero(m.valor, signed)
+        : ["ausente", "incompleta", "no_comparable", "no_aplica"].includes(m.calidad_medicion) &&
+          m.valor === null && m.denominador === null);
+      exigir(m.porcentaje === (porcentuales.includes(m.metrica_id) ? decimalExacto(m.valor, m.denominador) : null));
+      if (m.metrica_id === "variacion_volumen" && m.valor !== null) exigir(serie && desde && hasta);
+      if (own(m, "filas_por_segundo")) {
+        exigir(m.metrica_id === "rendimiento_extremo_a_extremo" &&
+          m.filas_por_segundo === decimalExacto(m.valor, m.denominador, 1000));
+      }
+      const clave = [m.metrica_id, m.ambito_id, m.ventana_id].join(":");
+      exigir(!met.has(clave), "duplicado"); met.add(clave);
+    }
+    const orden = campos => (a, b) => campos.map(k => a[k]).join(":").localeCompare(campos.map(k => b[k]).join(":"));
+    return { ...r, serie_id: serie, ventana_inicio_utc: desde, ventana_fin_utc: hasta,
+      incidencias: [...r.incidencias].sort(orden(["regla_id", "ambito_id", "gravedad"])),
+      metricas: [...r.metricas].sort(orden(["metrica_id", "ambito_id", "ventana_id"])) };
+  }
+  function reporte(j) {
+    exigir(j && j.schema_version === 1, "version");
+    forma(j, ["schema_version", "informe_id", "dispositivo_id", "generado_utc", "ventana",
+      "intentos_por_estado", "ejecuciones"]);
+    exigir(uuid(j.informe_id) && uuid(j.dispositivo_id) && fecha(j.generado_utc));
+    forma(j.ventana, ["desde_utc", "hasta_utc", "referencia"]);
+    exigir(fecha(j.ventana.desde_utc) && fecha(j.ventana.hasta_utc) &&
+      j.ventana.desde_utc < j.ventana.hasta_utc && j.ventana.referencia === "resuelto_utc");
+    forma(j.intentos_por_estado, terminales);
+    exigir(Array.isArray(j.ejecuciones) && j.ejecuciones.length <= 1000, "tamano");
+    const ids = new Set();
+    const cuenta = Object.fromEntries(terminales.map(e => [e, 0]));
+    const ejecuciones = j.ejecuciones.map(raw => {
+      const r = corrida(raw);
+      exigir(!ids.has(r.ejecucion_id), "duplicado"); ids.add(r.ejecucion_id);
+      exigir(r.resuelto_utc >= j.ventana.desde_utc && r.resuelto_utc < j.ventana.hasta_utc);
+      cuenta[r.estado]++;
+      return r;
+    });
+    exigir(terminales.every(k => cuenta[k] === j.intentos_por_estado[k]));
+    return { ...j, ejecuciones: ejecuciones.sort((a, b) => a.ejecucion_id.localeCompare(b.ejecucion_id)) };
+  }
+  function canonico(x) {
+    if (x === null || typeof x !== "object") return JSON.stringify(x);
+    if (Array.isArray(x)) return "[" + x.map(canonico).join(",") + "]";
+    return "{" + Object.keys(x).sort().map(k => JSON.stringify(k) + ":" + canonico(x[k])).join(",") + "}";
+  }
+  function unir(reportes, abiertas = []) {
+    const porRun = new Map(), porInforme = new Map();
+    let referencias = 0;
+    for (const j of reportes) {
+      if (porInforme.has(j.informe_id)) {
+        exigir(canonico(j) === canonico(porInforme.get(j.informe_id)), "conflicto");
+        continue;
+      }
+      exigir(porInforme.size < 100, "tamano");
+      referencias += j.ejecuciones.length;
+      exigir(referencias <= 2 * mxEntradas, "tamano");
+      porInforme.set(j.informe_id, j);
+      for (const r of j.ejecuciones) {
+        const run = { ...r, dispositivo_id: j.dispositivo_id };
+        const anterior = porRun.get(run.ejecucion_id);
+        if (anterior) exigir(canonico(run) === canonico(anterior), "conflicto");
+        else porRun.set(run.ejecucion_id, run);
+      }
+    }
+    for (const a of abiertas) {
+      forma(a, ["dispositivo_id", "registrado_utc", "ejecucion"]);
+      exigir(uuid(a.dispositivo_id) && fecha(a.registrado_utc));
+      const run = { ...corrida(a.ejecucion, true), dispositivo_id: a.dispositivo_id, registrado_utc: a.registrado_utc };
+      exigir(!porRun.has(run.ejecucion_id), "duplicado"); porRun.set(run.ejecucion_id, run);
+    }
+    exigir(porRun.size <= mxEntradas, "tamano");
+    return { reportes: [...porInforme.values()], runs: [...porRun.values()] };
+  }
+
+  const fechaMadrid = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Madrid",
+    year: "numeric", month: "2-digit", day: "2-digit" });
+  const relojMadrid = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Madrid", hourCycle: "h23",
+    year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" });
+  function diaMadrid(timestamp) {
+    if (!timestamp) return null;
+    const p = Object.fromEntries(fechaMadrid.formatToParts(new Date(timestamp)).map(x => [x.type, x.value]));
+    return `${p.year.padStart(4, "0")}-${p.month}-${p.day}`;
+  }
+  function sumarDia(dia, n) {
+    return new Date(Date.parse(dia + "T00:00:00.000Z") + n * 86400000).toISOString().slice(0, 10);
+  }
+  function inicioDiaMadrid(dia) {
+    const destino = Date.parse(dia + "T00:00:00.000Z");
+    let utcMs = destino;
+    for (let i = 0; i < 3; i++) {
+      const p = Object.fromEntries(relojMadrid.formatToParts(utcMs).map(x => [x.type, x.value]));
+      const equivale = Date.parse(`${p.year.padStart(4, "0")}-${p.month}-${p.day}T${p.hour}:${p.minute}:${p.second}.000Z`);
+      utcMs += destino - equivale;
+    }
+    return new Date(utcMs).toISOString();
+  }
+  const fechaEje = r => r.resuelto_utc || r.registrado_utc || r.inicio_utc || null;
+  const observada = r => r.inicio_utc || r.registrado_utc || r.resuelto_utc || null;
+  function filtrar(runs, f) {
+    const desde = f.desde ? inicioDiaMadrid(f.desde) : null;
+    const hasta = f.hasta ? inicioDiaMadrid(sumarDia(f.hasta, 1)) : null;
+    return runs.filter(r => {
+      const t = fechaEje(r);
+      return (!desde || (t && t >= desde)) && (!hasta || (t && t < hasta)) &&
+        (!f.dispositivo || r.dispositivo_id === f.dispositivo) &&
+        (!f.proceso || r.proceso_id === f.proceso) && (!f.estado || r.estado === f.estado);
+    });
+  }
+  function sumar(valores) {
+    const medida = valores.filter(x => x !== null);
+    return { n: medida.length ? medida.reduce((a, x) => a + BigInt(x), 0n) : null, cobertura: medida.length };
+  }
+  const metric = (r, id, scope = "entrada") => r.metricas.find(m => m.metrica_id === id && m.ambito_id === scope) || null;
+  function indicadores(runs) {
+    const cerradas = runs.filter(r => terminales.includes(r.estado));
+    const pares = runs.filter(r => r.registros.aceptados !== null && r.registros.rechazados !== null);
+    const aceptadas = sumar(runs.map(r => r.registros.aceptados));
+    const incidencias = sumar(runs.map(r => r.incidencia_total));
+    const todas = runs.flatMap(r => r.incidencias);
+    const altas = todas.filter(i => i.gravedad === "bloqueante").reduce((n, i) => n + BigInt(i.cantidad), 0n);
+    return { total: runs.length, cerradas: cerradas.length, abiertas: runs.length - cerradas.length,
+      correctas: cerradas.filter(r => r.estado === "correcto").length, aceptadas, incidencias,
+      leidos: sumar(runs.filter(r => r.registros.aceptados !== null).map(r => r.registros.leidos)), altas,
+      pares: pares.length, altasDisponibles: Boolean(todas.length || incidencias.cobertura) };
+  }
+  globalThis.ETL = { estados, terminales, etiquetas, procesos, reglas, magnitudes, severidades, mxBytes,
+    exigir, parsear, reporte, unir, fecha, uuid, forma, diaMadrid, sumarDia, inicioDiaMadrid, fechaEje,
+    observada, filtrar, sumar, metric, indicadores, decimalExacto };
+})();
+
+"use strict";
+(() => {
+  const E = globalThis.ETL;
+  const $ = id => document.getElementById(id);
+  const uno = new Intl.NumberFormat("es-ES", { useGrouping: "always" });
+  const dec = new Intl.NumberFormat("es-ES", { maximumFractionDigits: 2, minimumFractionDigits: 2 });
+  const reloj = new Intl.DateTimeFormat("es-ES", { timeZone: "Europe/Madrid", dateStyle: "short", timeStyle: "short" });
+  const fechaLarga = new Intl.DateTimeFormat("es-ES", { timeZone: "Europe/Madrid", dateStyle: "medium", timeStyle: "short" });
+  const color = { correcto: "good", advertencia: "warn", fallido: "bad",
+    interrumpido: "other", en_ejecucion: "active", pendiente: "pending" };
+  const badgeColor = { correcto: "s-ok", advertencia: "s-warn", fallido: "s-fail",
+    interrumpido: "s-other", en_ejecucion: "s-run", pendiente: "s-other" };
+  const nombres = {
+    overview: ["Monitor ETL", "Estado, calidad y excepciones de los procesos"],
+    runs: ["Ejecuciones", "Historial de intentos y reejecuciones"],
+    quality: ["Calidad de datos", "Controles, cobertura y conciliación"],
+    incidents: ["Incidencias", "Revisión por gravedad y antigüedad"],
+    sources: ["Fuentes y frescura", "Último estado disponible por fuente, proceso y dispositivo"]
+  };
+  const causa = { medida: "Medida", ausente: "Medición no disponible", incompleta: "Cobertura incompleta",
+    no_comparable: "Poblaciones no comparables", no_aplica: "No aplica" };
+  const gravedades = { bloqueante: "Alta · Bloqueante", advertencia: "Media · Advertencia", informativa: "Informativa" };
+  const mensajes = { version: "La versión del informe no es compatible.", json: "El archivo no contiene JSON válido.",
+    contrato: "El informe contiene campos, valores o recuentos ajenos al contrato v1.",
+    duplicado: "El archivo repite un identificador o un campo.",
+    conflicto: "Un informe nuevo contradice una ejecución ya importada. Se conservó la vista anterior.",
+    tamano: "La selección supera 32 MiB o los límites de informes y ejecuciones.", lectura: "No se pudo leer el archivo.",
+    ambito: "Los datos sintéticos y los operativos se consultan en sesiones distintas. Recarga para abrir la otra selección." };
+  const formatos = { local: "Windows local", portatil: "Instantánea exportada", importado: "Archivo importado", demo: "Datos sintéticos" };
+  const n = x => x == null ? "—" : uno.format(x);
+  const pct = x => {
+    if (x == null) return "—";
+    const [entera, fraccion] = x.replace("-", "").split(".");
+    return `${x.startsWith("-") ? "−" : ""}${n(BigInt(entera))},${fraccion} %`;
+  };
+  const hora = x => x ? reloj.format(new Date(x)) : "—";
+  const dur = x => x == null ? "—" : new Intl.NumberFormat("es-ES", { maximumFractionDigits: 3 }).format(x / 1000) + " s";
+  const proc = r => E.procesos[r.proceso_id];
+  const disp = id => id ? (aliases.get(id) || id.slice(0, 8)) : "—";
+  const el = (tag, cls, texto) => {
+    const node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (texto != null) node.textContent = texto;
+    return node;
+  };
+  const boton = (txt, cls, fn) => {
+    const b = el("button", cls, txt);
+    b.type = "button";
+    b.addEventListener("click", fn);
+    return b;
+  };
+  const opcion = (v, texto) => { const p = el("option", "", texto); p.value = v; return p; };
+  const badge = estado => el("span", "badge " + badgeColor[estado], "● " + E.etiquetas[estado]);
+  function mensaje(texto, error = false) {
+    const p = $("mensaje"); p.hidden = !texto; p.textContent = texto; p.className = error ? "aviso error" : "aviso";
+  }
+  function tarjeta(titulo, valor, nota, acento = "") {
+    const c = el("article", "card metric");
+    c.append(el("p", "label", titulo), el("p", "num " + acento, valor), el("small", "", nota));
+    return c;
+  }
+  function cuadricula(...items) { const g = el("div", "grid4"); g.append(...items); return g; }
+  function panel(titulo, nota, cuerpo, accion = null) {
+    const c = el("article", "card");
+    const head = el("div", "cardhead"), texto = el("div");
+    texto.append(el("h2", "", titulo), el("small", "", nota));
+    head.append(texto);
+    if (accion) head.append(accion);
+    c.append(head, cuerpo);
+    return c;
+  }
+  function tabla(columnas, filas, vacio = "No hay resultados para estos filtros.") {
+    const cont = el("div", "tablewrap");
+    if (!filas.length) { cont.append(el("p", "empty", vacio)); return cont; }
+    cont.tabIndex = 0; cont.setAttribute("role", "region"); cont.setAttribute("aria-label", "Tabla con desplazamiento");
+    const t = el("table"), th = el("thead"), tr = el("tr"), body = el("tbody");
+    columnas.forEach(c => { const h = el("th", "", c); h.scope = "col"; tr.append(h); });
+    th.append(tr);
+    filas.forEach(datos => {
+      const fila = el("tr");
+      datos.forEach(d => {
+        const c = el("td");
+        if (d instanceof Node) c.append(d);
+        else c.textContent = d ?? "—";
+        fila.append(c);
+      });
+      body.append(fila);
+    });
+    t.append(th, body); cont.append(t); return cont;
+  }
+  function dl(pares) {
+    const d = el("dl");
+    pares.forEach(([k, v]) => {
+      const campo = el("dd");
+      if (v instanceof Node) campo.append(v);
+      else campo.textContent = v ?? "—";
+      d.append(el("dt", "", k), campo);
+    });
+    return d;
+  }
+  let inicial, modelo, estado, vista = "overview", pagina = {};
+  const aliases = new Map(), index = new Map(), diasCache = new Map();
+  let filtradas = [], importaciones = 0, cargaImportacion = 0;
+  let q = "", orden = "reciente", filaPagina = 25, limiteDato = "", limiteCierre = "";
+  const idsFiltro = ["dispositivo", "proceso", "estado"];
+  const filtro = () => {
+    const periodo = $("periodo").value, hoy = E.diaMadrid(estado.capturado_utc);
+    const desde = periodo === "all" ? "" : periodo === "custom" ? $("desde").value : E.sumarDia(hoy, 1 - Number(periodo));
+    const hasta = periodo === "all" ? "" : periodo === "custom" ? $("hasta").value : hoy;
+    return { desde, hasta, dispositivo: $("dispositivo").value, proceso: $("proceso").value, estado: $("estado").value };
+  };
+  function popularSelect(id, valores, primera) {
+    const s = $(id), anterior = s.value;
+    s.replaceChildren(opcion("", primera), ...valores.map(([v, t]) => opcion(v, t)));
+    if (Array.from(s.options).some(o => o.value === anterior)) s.value = anterior;
+  }
+  function contexto() {
+    const fuentes = [...new Set([estado.dispositivo_id, ...modelo.runs.map(r => r.dispositivo_id)].filter(Boolean))].sort();
+    const faseF = estado.sintetica && modelo.runs.some(r => r.proceso_id === "secure_f");
+    $("modo").textContent = formatos[estado.modo] +
+      (faseF ? " · Ejecución real con datos sintéticos" :
+        estado.sintetica && estado.modo !== "demo" ? " · Datos sintéticos" : "");
+    $("modo").classList.toggle("etiqueta-actual", estado.modo === "local");
+    $("modo-lateral").textContent = formatos[estado.modo];
+    $("origen-lateral").textContent = estado.sintetica ? "Historial de demostración" : "Métricas agregadas";
+    $("corte").textContent = (estado.modo === "importado" ? "Generado " : "Corte ") +
+      fechaLarga.format(new Date(estado.capturado_utc)) +
+      (estado.importado_utc ? " · Importado " + hora(estado.importado_utc) : "");
+    $("dispositivos").textContent = fuentes.length ? "Origen " + fuentes.map(disp).slice(0, 4).join(" · ") +
+      (fuentes.length > 4 ? ` · +${fuentes.length - 4}` : "") : "Sin origen configurado";
+    $("pie").textContent = estado.modo === "local" ? "Ejecuta el lanzador con «actualizar» y recarga esta pestaña para renovar el corte."
+      : estado.modo === "importado" ? `${importaciones} informe(s) en memoria · Recargar restablece la vista inicial.`
+        : "Consulta local de la instantánea. Los filtros se aplican al corte mostrado.";
+    popularSelect("dispositivo", fuentes.map(id => [id, disp(id)]), "Todos");
+    popularSelect("proceso", Object.entries(E.procesos), "Todos");
+    popularSelect("estado", Object.entries(E.etiquetas), "Todos");
+  }
+  function cambiar(destino, foco = false) {
+    vista = destino;
+    document.querySelectorAll("nav button").forEach(b => {
+      if (b.dataset.view === vista) b.setAttribute("aria-current", "page");
+      else b.removeAttribute("aria-current");
+    });
+    $("page-title").textContent = nombres[vista][0];
+    $("page-sub").textContent = nombres[vista][1];
+    render();
+    if (foco) $("page-title").focus();
+  }
+  function paginar(clave, registros, limite, construir) {
+    const caja = el("div");
+    const max = Math.max(1, Math.ceil(registros.length / limite));
+    const p = Math.min(pagina[clave] || 1, max);
+    caja.append(construir(registros.slice((p - 1) * limite, p * limite)));
+    if (max > 1) {
+      const barra = el("div", "paginacion");
+      const activar = n => { pagina[clave] = n; render(); document.querySelector(".paginacion button:not(:disabled)")?.focus(); };
+      const ant = boton("Anterior", "btn", () => activar(p - 1)), sig = boton("Siguiente", "btn", () => activar(p + 1));
+      ant.disabled = p === 1; sig.disabled = p === max;
+      barra.append(el("small", "", `Página ${p} de ${max} · ${n(registros.length)} filas`), ant, sig);
+      caja.append(barra);
+    }
+    return caja;
+  }
+  const recencia = (a, b) => (E.observada(b) || "").localeCompare(E.observada(a) || "") ||
+    a.ejecucion_id.localeCompare(b.ejecucion_id);
+  function detalle(r) {
+    $("detalle-titulo").textContent = proc(r) + " · " + E.etiquetas[r.estado];
+    const base = dl([
+      ["Ejecución", r.ejecucion_id], ["Dispositivo", r.dispositivo_id], ["Origen", r.origen_ref],
+      ["Proceso y etapa", `${r.proceso_version} · ${r.etapa}`], ["Lote", r.lote_id], ["Intento", n(r.intento)],
+      ["Reejecución de", r.reejecucion_de && index.has(r.reejecucion_de)
+        ? boton(r.reejecucion_de, "link", () => detalle(index.get(r.reejecucion_de))) : r.reejecucion_de],
+      ["Inicio", hora(r.inicio_utc)], ["Fin observado", hora(r.fin_utc)], ["Resolución registrada", hora(r.resuelto_utc)],
+      ["Última actividad", hora(r.ultima_actividad_utc)], ["Duración", dur(r.duracion_ms)],
+      ["Leídos / aceptados / rechazados", [r.registros.leidos, r.registros.aceptados, r.registros.rechazados].map(n).join(" / ")],
+      ["Controles superados / fallidos / no evaluados", [r.controles.superados, r.controles.fallidos, r.controles.no_evaluados].map(n).join(" / ")],
+      ["Incidencias registradas", n(r.incidencia_total)]
+    ]);
+    const medidas = tabla(["Métrica", "Ámbito", "Valor", "Base", "Tasa", "Cobertura"], r.metricas.map(m => [
+      E.magnitudes[m.metrica_id][1], m.ambito_id, m.valor == null ? "—" : `${n(m.valor)} ${m.unidad}`,
+      n(m.denominador), m.filas_por_segundo != null ? `${dec.format(Number(m.filas_por_segundo))} filas/s` : pct(m.porcentaje),
+      causa[m.calidad_medicion]
+    ]), "No hay observaciones persistidas para este intento.");
+    $("detalle-cuerpo").replaceChildren(base, el("h3", "detalle-bloque", "Métricas"), medidas);
+    if (!$("detalle").open) $("detalle").showModal();
+  }
+  const linkRun = (r, texto = proc(r)) => boton(texto, "link", () => detalle(r));
+  function ultimas(rs, extensa = false) {
+    return tabla(extensa
+      ? ["Proceso / ejecución", "Dispositivo", "Inicio", "Fin observado", "Estado", "Duración", "Leídos", "Aceptados", "Rechazados", "Incidencias"]
+      : ["Proceso", "Dispositivo", "Inicio", "Estado", "Leídos", "Duración"],
+    rs.map(r => extensa ? [
+      linkRun(r, `${proc(r)} · ${r.ejecucion_id.slice(0, 8)}`), disp(r.dispositivo_id), hora(r.inicio_utc),
+      hora(r.fin_utc), badge(r.estado), dur(r.duracion_ms), n(r.registros.leidos), n(r.registros.aceptados),
+      n(r.registros.rechazados), n(r.incidencia_total)
+    ] : [linkRun(r), disp(r.dispositivo_id), hora(r.inicio_utc), badge(r.estado), n(r.registros.leidos), dur(r.duracion_ms)]));
+  }
+  function gruposDia(rs, f) {
+    const grupos = new Map();
+    for (const r of rs) {
+      const marca = E.fechaEje(r);
+      if (!marca) continue;
+      if (!diasCache.has(marca)) diasCache.set(marca, E.diaMadrid(marca));
+      const dia = diasCache.get(marca);
+      if (!grupos.has(dia)) grupos.set(dia, Object.fromEntries(E.estados.map(e => [e, 0])));
+      grupos.get(dia)[r.estado]++;
+    }
+    const dias = [...grupos.keys()].sort(), desde = f.desde || dias[0], hasta = f.hasta || dias.at(-1);
+    if (!desde || !hasta || desde > hasta) return [];
+    const amplitud = Math.round((Date.parse(hasta) - Date.parse(desde)) / 86400000) + 1;
+    const ancho = Math.ceil(amplitud / 30), cantidad = Math.ceil(amplitud / ancho);
+    const barras = Array.from({ length: cantidad }, (_, i) => ({
+      inicio: E.sumarDia(desde, i * ancho), fin: E.sumarDia(desde, Math.min(amplitud - 1, (i + 1) * ancho - 1)),
+      cuenta: Object.fromEntries(E.estados.map(e => [e, 0]))
+    }));
+    for (const [dia, cuenta] of grupos) {
+      const i = Math.floor((Date.parse(dia) - Date.parse(desde)) / (86400000 * ancho));
+      if (barras[i]) E.estados.forEach(e => { barras[i].cuenta[e] += cuenta[e]; });
+    }
+    return barras;
+  }
+  const diaBreve = d => d.slice(8, 10) + "/" + d.slice(5, 7);
+  function tendencia(rs, f) {
+    if (!rs.length) return el("p", "empty", "Sin ejecuciones en este periodo.");
+    const caja = el("div", "pad");
+    const leyenda = el("div", "legend");
+    E.estados.forEach(e => { const item = el("span"); item.append(el("i", "key " + color[e]), document.createTextNode(E.etiquetas[e])); leyenda.append(item); });
+    const datos = gruposDia(rs, f);
+    const total = b => Object.values(b.cuenta).reduce((a, x) => a + x, 0);
+    const max = 4 * Math.ceil(Math.max(1, ...datos.map(total)) / 4);
+    const graf = el("div", "chartwrap"), eje = el("div", "axis"), plot = el("div", "plot");
+    graf.setAttribute("role", "group"); graf.setAttribute("aria-label", "Ejecuciones agrupadas por fecha de resolución o registro");
+    [max, max * .75, max * .5, max * .25, 0].forEach(t => eje.append(el("span", "", n(t))));
+    for (const b of datos) {
+      const col = el("div", "barcol"), stack = el("div", "stack");
+      const intervalo = b.inicio === b.fin ? diaBreve(b.inicio) : `${diaBreve(b.inicio)}–${diaBreve(b.fin)}`;
+      const info = E.estados.map(e => `${E.etiquetas[e]} ${b.cuenta[e]}`).join(", ");
+      col.title = `${intervalo} · ${info}`;
+      col.setAttribute("aria-label", col.title); col.setAttribute("role", "img");
+      const segmentos = el("div", "segmentos");
+      segmentos.append(el("span", "bar-total", total(b) > 0 ? n(total(b)) : ""));
+      [...E.estados].reverse().forEach(e => {
+        if (b.cuenta[e]) { const seg = el("div", "segment " + color[e]); seg.style.height = `${100 * b.cuenta[e] / max}%`; segmentos.append(seg); }
+      });
+      stack.append(segmentos);
+      col.append(stack, el("span", "xlab", datos.length > 14 && datos.indexOf(b) % 3 ? "" : diaBreve(b.inicio)));
+      plot.append(col);
+    }
+    graf.append(eje, plot);
+    const accesible = el("details", "datos-grafico"); accesible.append(el("summary", "", "Ver recuentos del gráfico"));
+    accesible.append(tabla(["Fecha o periodo", ...E.estados.map(e => E.etiquetas[e])],
+      datos.map(b => [b.inicio === b.fin ? diaBreve(b.inicio) : `${diaBreve(b.inicio)}–${diaBreve(b.fin)}`,
+        ...E.estados.map(e => n(b.cuenta[e]))])));
+    caja.append(leyenda, graf, accesible); return caja;
+  }
+  function listaIncidencias(rs) {
+    return rs.flatMap(r => r.incidencias.map(i => ({ ...i, r })))
+      .sort((a, b) => E.severidades.indexOf(a.gravedad) - E.severidades.indexOf(b.gravedad) ||
+        (E.fechaEje(a.r) || "").localeCompare(E.fechaEje(b.r) || "") ||
+        a.r.ejecucion_id.localeCompare(b.r.ejecucion_id));
+  }
+  function previaIncidencias(inc) {
+    const lista = el("div", "issue-list pad");
+    if (!inc.length) lista.append(el("p", "empty", "Sin incidencias registradas en esta selección."));
+    inc.slice(0, 3).forEach(i => {
+      const b = boton("", "issue", () => detalle(i.r));
+      const linea = el("span", "line");
+      linea.append(el("strong", "", `${E.reglas[i.regla_id]} · ${proc(i.r)}`),
+        el("small", "", `${gravedades[i.gravedad]} · ${disp(i.r.dispositivo_id)} · ${n(i.cantidad)} emisiones`));
+      b.append(el("span", "severity " + (i.gravedad === "bloqueante" ? "bad" : "warn")), linea,
+        el("span", "arrow", "›")); lista.append(b);
+    });
+    return lista;
+  }
+  function resumen(rs, f) {
+    const m = E.indicadores(rs);
+    const tasa = E.decimalExacto(m.correctas, m.cerradas);
+    const kpis = cuadricula(
+      tarjeta("Ejecuciones", n(m.total), `${n(m.cerradas)} cerradas · ${n(m.abiertas)} activas o pendientes`),
+      tarjeta("Cierres correctos", pct(tasa), `${n(m.correctas)} de ${n(m.cerradas)} cierres`, "mint"),
+      tarjeta("Registros aceptados", n(m.aceptadas.n), m.aceptadas.cobertura
+        ? `${n(m.leidos.n)} leídos con cobertura · ${n(m.aceptadas.cobertura)}/${n(rs.length)} intentos`
+        : "Sin aceptación medida por el productor", "mint"),
+      tarjeta("Incidencias registradas", n(m.incidencias.n), `${n(m.altasDisponibles ? m.altas : null)} conocidas de gravedad alta · ${n(m.incidencias.cobertura)}/${n(rs.length)} medidos`, "amber")
+    );
+    const dos = el("div", "row2");
+    dos.append(panel("Ejecuciones por día", "Estados del periodo · fecha de resolución o registro", tendencia(rs, f)),
+      panel("Atención requerida", "Incidencias prioritarias", previaIncidencias(listaIncidencias(rs)),
+        boton("Ver todas", "link", () => cambiar("incidents", true))));
+    return [kpis, dos, panel("Últimas ejecuciones", "Ordenadas por inicio o fecha de registro",
+      ultimas([...rs].sort(recencia).slice(0, 5)), boton("Ver historial", "link", () => cambiar("runs", true)))];
+  }
+  function ejecuciones(rs) {
+    const herramientas = el("div", "herramientas");
+    const buscador = el("input"); buscador.id = "buscar-ejecuciones"; buscador.type = "search"; buscador.placeholder = "ID, lote, proceso o dispositivo";
+    buscador.setAttribute("aria-label", "Buscar ejecuciones"); buscador.value = q;
+    buscador.addEventListener("input", () => { q = buscador.value; pagina.runs = 1; dibujar(); });
+    const criterio = el("select"); criterio.id = "orden-ejecuciones"; criterio.setAttribute("aria-label", "Orden de ejecuciones");
+    [["reciente", "Más recientes"], ["antigua", "Más antiguas"], ["duracion", "Mayor duración"], ["proceso", "Proceso"]]
+      .forEach(([v, t]) => criterio.append(opcion(v, t)));
+    criterio.value = orden;
+    criterio.addEventListener("change", () => { orden = criterio.value; pagina.runs = 1; dibujar(); });
+    const limites = el("select"); limites.id = "filas-por-pagina"; limites.setAttribute("aria-label", "Filas por página");
+    [10, 25, 50].forEach(v => limites.append(opcion(String(v), `${v} por página`)));
+    limites.value = filaPagina;
+    limites.addEventListener("change", () => { filaPagina = Number(limites.value); pagina.runs = 1; dibujar(); });
+    herramientas.append(buscador, criterio, limites);
+    const resultados = el("div");
+    function dibujar() {
+      const texto = q.trim().toLocaleLowerCase("es");
+      const vistas = rs.filter(r => !texto || [r.ejecucion_id, r.lote_id, proc(r), r.dispositivo_id, disp(r.dispositivo_id)]
+        .join(" ").toLocaleLowerCase("es").includes(texto));
+      vistas.sort(orden === "antigua" ? (a, b) => recencia(b, a) : orden === "proceso"
+        ? (a, b) => proc(a).localeCompare(proc(b)) || recencia(a, b) : orden === "duracion"
+          ? (a, b) => (b.duracion_ms ?? -1) - (a.duracion_ms ?? -1) || recencia(a, b) : recencia);
+      resultados.replaceChildren(paginar("runs", vistas, filaPagina, x => ultimas(x, true)));
+    }
+    dibujar();
+    const cuerpo = el("div"); cuerpo.append(herramientas, resultados);
+    return [panel("Historial de intentos", "El ID identifica un intento. Abre una fila para consultar su lote y la reejecución.", cuerpo)];
+  }
+  function gruposAceptacion(rs) {
+    const grupos = new Map();
+    for (const r of rs.filter(x => x.registros.aceptados !== null && x.registros.rechazados !== null)) {
+      const k = [r.dispositivo_id, r.proceso_id, r.etapa, r.origen_ref, r.serie_id || r.ejecucion_id].join(":");
+      if (!grupos.has(k)) grupos.set(k, []);
+      grupos.get(k).push(r);
+    }
+    const agregadas = [];
+    for (const grupo of grupos.values()) {
+      const porLote = new Map();
+      for (const r of grupo) {
+        if (!porLote.has(r.lote_id) || porLote.get(r.lote_id).intento < r.intento) porLote.set(r.lote_id, r);
+      }
+      const lotes = [...porLote.values()].sort((a, b) => (a.ventana_inicio_utc || "").localeCompare(b.ventana_inicio_utc || ""));
+      const comparable = lotes.every((r, i) => r.serie_id && r.ventana_inicio_utc &&
+        r.ventana_fin_utc && (!i || lotes[i - 1].ventana_fin_utc <= r.ventana_inicio_utc));
+      for (const cohorte of comparable ? [lotes] : lotes.map(x => [x])) {
+        const a = E.sumar(cohorte.map(r => r.registros.aceptados)).n;
+        const b = E.sumar(cohorte.map(r => r.registros.rechazados)).n;
+        agregadas.push({ r: cohorte[0], a, base: a + b, cobertura: cohorte.length, comparable });
+      }
+    }
+    return agregadas;
+  }
+  function calidad(rs) {
+    const medidos = rs.filter(r => r.controles.superados !== null && r.controles.fallidos !== null);
+    const superados = E.sumar(medidos.map(r => r.controles.superados));
+    const fallidos = E.sumar(medidos.map(r => r.controles.fallidos));
+    const rechazados = E.sumar(rs.map(r => r.registros.rechazados));
+    const leidos = E.sumar(rs.map(r => r.registros.leidos));
+    const controlesTotal = superados.n === null ? null : superados.n + fallidos.n;
+    const kpis = cuadricula(
+      tarjeta("Registros leídos", n(leidos.n), `${n(leidos.cobertura)}/${n(rs.length)} intentos medidos`),
+      tarjeta("Rechazados", n(rechazados.n), `${n(rechazados.cobertura)}/${n(rs.length)} intentos medidos`, "amber"),
+      tarjeta("Controles superados", pct(E.decimalExacto(superados.n, controlesTotal)),
+        `${n(superados.n)} / ${n(controlesTotal)} evaluados · ${n(medidos.length)}/${n(rs.length)} intentos`, "mint"),
+      tarjeta("Controles fallidos", n(fallidos.n), "Suma de controles evaluados. Las poblaciones de datos conservan su propio grano.")
+    );
+    const tasas = gruposAceptacion(rs);
+    const reconc = rs.flatMap(r => ["conciliacion_diferencia", "variacion_volumen"].flatMap(id => {
+      const m = E.metric(r, id, id === "variacion_volumen" ? "ejecucion" : "entrada");
+      return m ? [{ r, m }] : [];
+    })).sort((a, b) => recencia(a.r, b.r));
+    const controles = rs.flatMap(r => ["nulos", "excedentes_duplicados", "filas_mal_formadas", "referencias_huerfanas", "valores_invalidos"]
+      .map(id => ({ r, id, m: E.metric(r, id) }))).sort((a, b) => recencia(a.r, b.r));
+    const sumarTipo = new Map();
+    for (const i of listaIncidencias(rs)) sumarTipo.set(i.regla_id, (sumarTipo.get(i.regla_id) || 0n) + BigInt(i.cantidad));
+    const tipos = [...sumarTipo].sort((a, b) => a[1] === b[1] ? a[0].localeCompare(b[0]) : a[1] > b[1] ? -1 : 1);
+    return [kpis, panel("Tasa de aceptación por proceso", "Aceptados / (aceptados + rechazados). Último intento medido por lote en la selección. Ventanas distintas se muestran por separado.",
+      paginar("tasas", tasas, 15, xx => tabla(["Proceso", "Dispositivo", "Alcance", "Aceptados", "Evaluables", "Tasa"],
+        xx.map(y => [linkRun(y.r), disp(y.r.dispositivo_id), y.comparable ? `${n(y.cobertura)} lote(s) de la misma serie` : "Un intento", n(y.a), n(y.base), pct(E.decimalExacto(y.a, y.base))]),
+        "— Sin aceptación y rechazo simultáneamente medidos."))),
+      panel("Conciliación y variación histórica", "Se muestran los contrastes emitidos por el motor. Cada variación usa su serie y base originales.",
+        paginar("reconc", reconc, 15, xx => tabla(["Ejecución", "Contraste", "Cierre", "Diferencia", "Base", "Variación", "Cobertura"],
+          xx.map(({ r, m }) => [linkRun(r), E.magnitudes[m.metrica_id][1], hora(r.resuelto_utc), n(m.valor), n(m.denominador), pct(m.porcentaje), causa[m.calidad_medicion]])))),
+      panel("Estructura, nulos, duplicados e integridad referencial", "Métricas por intento. Los recuentos de celdas, claves y registros se presentan en sus propias unidades.",
+        paginar("calidad", controles, 20, xx => tabla(["Ejecución", "Métrica", "Valor", "Denominador", "Tasa", "Cobertura"],
+          xx.map(({ r, id, m }) => [linkRun(r), E.magnitudes[id][1], m?.valor == null ? "—" : `${n(m.valor)} ${m.unidad}`,
+            n(m?.denominador), pct(m?.porcentaje), m ? causa[m.calidad_medicion] : "No informado por el adaptador"])))),
+      panel("Distribución de incidencias", "Emisiones por código de regla, con el grano original del motor.",
+        tabla(["Tipo", "Emisiones conocidas"], tipos.map(([id, cantidad]) => [E.reglas[id], n(cantidad)])))];
+  }
+  function incidencias(rs) {
+    const lista = listaIncidencias(rs), m = E.indicadores(rs);
+    const severidadTotal = sev => lista.filter(i => i.gravedad === sev).reduce((a, i) => a + BigInt(i.cantidad), 0n);
+    const kpis = cuadricula(tarjeta("Incidencias registradas", n(m.incidencias.n), `${n(m.incidencias.cobertura)} intentos con total medido`),
+      tarjeta("Gravedad alta", n(m.altasDisponibles ? severidadTotal("bloqueante") : null), "Emisiones bloqueantes conocidas", "amber"),
+      tarjeta("Gravedad media", n(m.altasDisponibles ? severidadTotal("advertencia") : null), "Advertencias conocidas"),
+      tarjeta("Ejecuciones afectadas", n(new Set(lista.map(i => i.r.ejecucion_id)).size), "Identificadores únicos con incidencias informadas"));
+    return [kpis, panel("Detalle de incidencias", "Ordenadas por gravedad y fecha, con los grupos más antiguos primero.",
+      paginar("incidencias", lista, 25, xx => tabla(["Referencia", "Tipo", "Gravedad", "Proceso", "Dispositivo", "Resolución", "Emisiones"],
+        xx.map(i => [linkRun(i.r, `${i.r.ejecucion_id.slice(0, 8)} · ${i.regla_id}`), E.reglas[i.regla_id],
+          gravedades[i.gravedad], proc(i.r), disp(i.r.dispositivo_id), hora(i.r.resuelto_utc), n(i.cantidad)]),
+        "— El productor no informa incidencias para esta selección.")))];
+  }
+  function fuentes(rs) {
+    const grupos = new Map();
+    for (const r of [...rs].sort(recencia)) {
+      const k = [r.dispositivo_id, r.proceso_id, r.origen_ref].join(":");
+      if (!grupos.has(k)) grupos.set(k, []);
+      grupos.get(k).push(r);
+    }
+    const opciones = el("div", "herramientas");
+    function umbral(id, txt, valor, fn) {
+      const label = el("label", "field", txt), input = el("input");
+      input.id = id; input.type = "number"; input.min = 0; input.max = 87600; input.step = "any"; input.value = valor;
+      input.placeholder = "Sin umbral"; label.append(input);
+      input.addEventListener("change", () => { fn(input.validity.valid ? input.value : ""); render(); });
+      return label;
+    }
+    opciones.append(umbral("umbral-antiguedad", "Alerta de antigüedad del dato (h)", limiteDato, x => { limiteDato = x; }),
+      umbral("umbral-cierre", "Alerta desde cierre correcto (h)", limiteCierre, x => { limiteCierre = x; }));
+    const segundos = (desde, hasta) => desde && hasta && hasta >= desde ? (Date.parse(hasta) - Date.parse(desde)) / 1000 : null;
+    const horas = (seg, limite = "") => {
+      if (seg === null) return "—";
+      const h = seg / 3600;
+      return `${dec.format(h)} h${limite !== "" && h > Number(limite) ? " · Umbral superado" : ""}`;
+    };
+    const listado = el("div", "source-grid");
+    if (!grupos.size) listado.append(el("p", "empty", "— Sin fuentes para los filtros de dispositivo, proceso y estado."));
+    for (const ejecs of grupos.values()) {
+      const r = ejecs[0], porCierre = [...ejecs].sort((a, b) => (b.resuelto_utc || "").localeCompare(a.resuelto_utc || ""));
+      const correcto = porCierre.find(x => x.estado === "correcto");
+      const fresco = porCierre.find(x => E.metric(x, "antiguedad")?.valor != null);
+      const c = el("article", "card sourceitem"), head = el("div", "head");
+      head.append(linkRun(r, `${proc(r)} · ${disp(r.dispositivo_id)}`), badge(r.estado));
+      c.append(head, dl([["Fuente", r.origen_ref], ["Último intento", hora(E.observada(r))],
+        ["Último cierre correcto", hora(correcto?.fin_utc)], ["Última carga confirmada",
+          r.proceso_id === "secure_f" ? "— · Conciliación local" : "— · Staging no acredita publicación"],
+        ["Última medición de frescura", hora(fresco?.resuelto_utc)],
+        ["Antigüedad del dato medida", horas(fresco ? E.metric(fresco, "antiguedad").valor : null, limiteDato)],
+        ["Desde el cierre correcto al corte", horas(segundos(correcto?.fin_utc, estado.capturado_utc), limiteCierre)],
+        ["Corte de la instantánea", hora(estado.capturado_utc)],
+        ["Fecha de importación", hora(estado.importado_utc)],
+        ["Antigüedad de la instantánea", horas(segundos(estado.capturado_utc, new Date().toISOString()))]]));
+      listado.append(c);
+    }
+    return [panel("Configuración de umbrales", "Valores opcionales para esta sesión. El productor determina la frescura del dato.", opciones), listado];
+  }
+  function render() {
+    const f = filtro();
+    document.querySelectorAll(".fecha-campo").forEach(x => { x.hidden = $("periodo").value !== "custom"; });
+    const valida = !f.desde || !f.hasta || f.desde <= f.hasta;
+    filtradas = valida ? E.filtrar(modelo.runs, f) : [];
+    const norte = f.desde && f.hasta ? `${diaBreve(f.desde)}–${diaBreve(f.hasta)}` : "Historial visible";
+    $("alcance").textContent = (valida ? `${norte} · ${n(filtradas.length)} intentos` : "El inicio del intervalo supera su fin.") +
+      (vista === "sources" ? " · Fuentes usa el último estado disponible sin filtro de periodo." : "") +
+      (estado.parcial ? " · Selección parcial" : "");
+    const contenido = vista === "overview" ? resumen(filtradas, f)
+      : vista === "runs" ? ejecuciones(filtradas) : vista === "quality" ? calidad(filtradas)
+        : vista === "incidents" ? incidencias(filtradas) : fuentes(E.filtrar(modelo.runs, { ...f, desde: "", hasta: "" }));
+    $("content").replaceChildren(...contenido);
+    if (!estado.configurada && estado.modo === "local" && !modelo.runs.length) {
+      $("content").prepend(el("p", "aviso", "Historial sin configurar. Configura la ruta de Fase 7.1 desde el lanzador avanzado o importa un JSON v1."));
+    }
+  }
+  function datosIniciales(datos) {
+    E.forma(datos, ["panel_version", "modo", "capturado_utc", "reportes", "abiertas", "dispositivo_id",
+      "parcial", "sintetica", "configurada"], ["alias_dispositivo"]);
+    E.exigir(datos.panel_version === 1 && ["local", "portatil", "demo"].includes(datos.modo) &&
+      E.fecha(datos.capturado_utc) && Array.isArray(datos.reportes) && datos.reportes.length <= 100 &&
+      Array.isArray(datos.abiertas) && datos.abiertas.length <= 10000 &&
+      [datos.parcial, datos.sintetica, datos.configurada].every(x => typeof x === "boolean") &&
+      (datos.dispositivo_id === null || E.uuid(datos.dispositivo_id)));
+    if (datos.alias_dispositivo && datos.sintetica) {
+      for (const [id, alias] of Object.entries(datos.alias_dispositivo)) {
+        E.exigir(E.uuid(id) && ["Windows (demo)", "Android (demo)", "Windows · ensayo F"].includes(alias));
+        aliases.set(id, alias);
+      }
+    }
+    return E.unir(datos.reportes.map(E.reporte), datos.abiertas);
+  }
+  function reiniciar() {
+    $("periodo").value = "7";
+    $("hasta").value = E.diaMadrid(estado.capturado_utc);
+    $("desde").value = E.sumarDia($("hasta").value, -6);
+    idsFiltro.forEach(id => { $(id).value = ""; });
+    q = ""; orden = "reciente"; pagina = {};
+  }
+  function aplicar(datos, nuevo) {
+    estado = datos; modelo = nuevo; index.clear(); diasCache.clear();
+    modelo.runs.forEach(r => index.set(r.ejecucion_id, r));
+    contexto(); reiniciar(); cambiar(vista);
+  }
+
+  function idNuevo() {
+    if (typeof globalThis.crypto.randomUUID === "function") return globalThis.crypto.randomUUID();
+    const a = globalThis.crypto.getRandomValues(new Uint8Array(16));
+    a[6] = a[6] & 15 | 64; a[8] = a[8] & 63 | 128;
+    return [...a].map((x, i) => ([4, 6, 8, 10].includes(i) ? "-" : "") + x.toString(16).padStart(2, "0")).join("");
+  }
+  const sello = () => new Date().toISOString().replace(/[:.]/g, "-");
+  const cerrar = () => filtradas.filter(r => E.terminales.includes(r.estado));
+  function piezas(estadoFiltro) {
+    const grupos = new Map();
+    for (const r of cerrar()) {
+      if (!grupos.has(r.dispositivo_id)) grupos.set(r.dispositivo_id, []);
+      grupos.get(r.dispositivo_id).push(r);
+    }
+    const desde = estadoFiltro.desde ? E.inicioDiaMadrid(estadoFiltro.desde) : "1970-01-01T00:00:00.000Z";
+    const hasta = estadoFiltro.hasta ? E.inicioDiaMadrid(E.sumarDia(estadoFiltro.hasta, 1)) : "9999-12-31T23:59:59.999Z";
+    const partes = [];
+    for (const [id, grupo] of grupos) {
+      for (let i = 0; i < grupo.length; i += 1000) {
+        const ejecuciones = grupo.slice(i, i + 1000).map(({ dispositivo_id, registrado_utc, ...r }) => r);
+        const conteo = Object.fromEntries(E.terminales.map(e => [e, ejecuciones.filter(r => r.estado === e).length]));
+        partes.push({ schema_version: 1, informe_id: idNuevo(), dispositivo_id: id, generado_utc: new Date().toISOString(),
+          ventana: { desde_utc: desde, hasta_utc: hasta, referencia: "resuelto_utc" },
+          intentos_por_estado: conteo, ejecuciones });
+      }
+    }
+    return partes;
+  }
+  function descargar(texto, tipo, nombre) {
+    const url = URL.createObjectURL(new Blob([texto], { type: tipo }));
+    const a = el("a"); a.href = url; a.download = nombre; a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
+  }
+  let paraExportar = [];
+  function partesDispositivo() {
+    const partes = paraExportar.filter(p => p.dispositivo_id === $("export-dispositivo").value);
+    $("export-parte").replaceChildren(...partes.map((p, i) => opcion(p.informe_id, `${i + 1}/${partes.length} · ${n(p.ejecuciones.length)} cierres`)));
+    $("guardar-json").disabled = !partes.length;
+  }
+  function htmlPortatil() {
+    const copia = document.documentElement.cloneNode(true);
+    for (const id of ["#content", "#detalle-cuerpo", "#detalle-titulo", "#mensaje", "#alcance"]) copia.querySelector(id).replaceChildren();
+    copia.querySelectorAll("dialog").forEach(d => d.removeAttribute("open"));
+    const datos = {
+      panel_version: 1, modo: "portatil", capturado_utc: estado.capturado_utc, reportes: paraExportar, abiertas: [],
+      dispositivo_id: estado.dispositivo_id, parcial: true, sintetica: estado.sintetica, configurada: true
+    };
+    if (estado.sintetica) datos.alias_dispositivo = Object.fromEntries(aliases);
+    copia.querySelector("#instantanea").textContent = JSON.stringify(datos).replace(/[<>&]/g,
+      c => ({ "<": "\\u003c", ">": "\\u003e", "&": "\\u0026" })[c]);
+    descargar("<!doctype html>\n" + copia.outerHTML, "text/html;charset=utf-8", `ETL-portatil-parcial-${sello()}-${idNuevo()}.html`);
+  }
+  function celda(valor) {
+    if (valor == null) return '""';
+    const s = String(valor);
+    const t = typeof valor === "string" && /^[\s]*[=+@\-]|^[\t\r\n]/.test(s) ? "'" + s : s;
+    return '"' + t.replaceAll('"', '""') + '"';
+  }
+  function csvSeleccion() {
+    const cabecera = ["alcance", "datos_sinteticos", "ejecucion_id", "dispositivo_id", "proceso_id", "origen_ref", "estado",
+      "inicio_utc", "fin_utc", "resuelto_utc", "duracion_ms", "leidos", "aceptados", "rechazados", "incidencias", "intento", "reejecucion_de"];
+    const filas = cerrar().map(r => ["parcial", estado.sintetica ? "sí" : "no",
+      r.ejecucion_id, r.dispositivo_id, r.proceso_id, r.origen_ref, r.estado, r.inicio_utc, r.fin_utc,
+      r.resuelto_utc, r.duracion_ms, r.registros.leidos, r.registros.aceptados, r.registros.rechazados,
+      r.incidencia_total, r.intento, r.reejecucion_de]);
+    descargar("\ufeff" + [cabecera, ...filas].map(r => r.map(celda).join(";")).join("\r\n") + "\r\n",
+      "text/csv;charset=utf-8", `ETL-${estado.sintetica ? "demo-" : ""}parcial-${sello()}-${idNuevo()}.csv`);
+  }
+  async function importar(evento) {
+    const archivos = Array.from(evento.target.files || []);
+    evento.target.value = "";
+    if (!archivos.length) return;
+    const turno = ++cargaImportacion;
+    const sintetica = $("import-datos-sinteticos").checked;
+    try {
+      E.exigir(archivos.length <= 100 && archivos.reduce((s, f) => s + f.size, 0) <= E.mxBytes, "tamano");
+      const reportes = [];
+      for (const archivo of archivos) {
+        let texto;
+        try { texto = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(await archivo.arrayBuffer()); }
+        catch { throw new Error("lectura"); }
+        reportes.push(E.reporte(E.parsear(texto)));
+      }
+      if (turno !== cargaImportacion) return;
+      const anteriores = estado.modo === "importado" ? modelo.reportes : [];
+      E.exigir(!anteriores.length || estado.sintetica === sintetica, "ambito");
+      const nuevo = E.unir([...anteriores, ...reportes]);
+      if (anteriores.length && nuevo.reportes.length === anteriores.length) {
+        mensaje(`Importación repetida. Se conservan ${n(modelo.runs.length)} ejecuciones únicas.`);
+        return;
+      }
+      const generado = nuevo.reportes.map(j => j.generado_utc).sort().at(-1);
+      importaciones = nuevo.reportes.length;
+      aliases.clear();
+      aplicar({ modo: "importado", importado_utc: new Date().toISOString(), capturado_utc: generado, dispositivo_id: null, parcial: false,
+        sintetica, configurada: true }, nuevo);
+      mensaje(`${n(nuevo.runs.length)} ejecuciones únicas tras importar ${n(nuevo.reportes.length)} informes v1.`);
+    } catch (e) {
+      if (turno === cargaImportacion) mensaje(mensajes[e.message] || mensajes.contrato, true);
+    }
+  }
+  try {
+    inicial = E.parsear($("instantanea").textContent);
+    const base = datosIniciales(inicial);
+    document.querySelectorAll("nav button").forEach(b => b.addEventListener("click", () => cambiar(b.dataset.view, true)));
+    document.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click", () => $(b.dataset.close).close()));
+    ["periodo", "desde", "hasta", ...idsFiltro].forEach(id => $(id).addEventListener("change", () => { pagina = {}; render(); }));
+    $("restablecer").addEventListener("click", () => { reiniciar(); mensaje(""); render(); });
+    $("importar").addEventListener("click", () => $("importacion").showModal());
+    $("elegir-json").addEventListener("click", () => { $("importacion").close(); $("archivos").click(); });
+    $("archivos").addEventListener("change", importar);
+    $("exportar").addEventListener("click", () => {
+      paraExportar = piezas(filtro());
+      const ids = [...new Set(paraExportar.map(p => p.dispositivo_id))];
+      $("export-dispositivo").replaceChildren(...ids.map(id => opcion(id, disp(id))));
+      partesDispositivo();
+      $("guardar-csv").disabled = !cerrar().length;
+      $("export-nota").textContent = `${n(cerrar().length)} cierres en la selección.` +
+        (estado.sintetica ? " Al importar este JSON, marca «Los informes contienen datos sintéticos»." : "");
+      $("exportacion").showModal();
+    });
+    $("export-dispositivo").addEventListener("change", () => {
+      partesDispositivo();
+    });
+    $("guardar-html").addEventListener("click", htmlPortatil);
+    $("guardar-csv").addEventListener("click", csvSeleccion);
+    $("guardar-json").addEventListener("click", () => {
+      const p = paraExportar.find(j => j.informe_id === $("export-parte").value);
+      if (!p) return;
+      descargar(JSON.stringify(p, null, 2) + "\n", "application/json;charset=utf-8",
+        `ETL-${estado.sintetica ? "demo-" : ""}parcial-${p.informe_id}.json`);
+    });
+    aplicar(inicial, base);
+  } catch {
+    mensaje("La instantánea local no es válida. Genera una nueva vista a partir del historial de Fase 7.1.", true);
+  }
+})();
+</script>
+</body>
+</html>

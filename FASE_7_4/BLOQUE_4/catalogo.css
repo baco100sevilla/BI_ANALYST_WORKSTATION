@@ -1,0 +1,20 @@
+#catalogo{margin:22px 0 32px}
+.vistas,.origenes,.campo,.ficha{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.vistas button[aria-pressed=true],.origenes button[aria-pressed=true]{color:var(--menta);background:#193a45;border-color:var(--menta)}
+.mensaje{margin:16px 0;color:var(--menta)}
+.mensaje.error{color:var(--rojo)}
+.esquemas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,282px),1fr));gap:15px;margin:17px 0}
+.esquemas article{padding:18px;min-width:0}
+.esquemas h2{color:var(--azul)}
+.campo{justify-content:space-between;border-top:1px solid var(--borde);padding:10px 0;margin-top:8px;font-size:14px;overflow-wrap:anywhere}
+.campo code{color:var(--menta)}
+.ficha{border-bottom:1px solid var(--borde);padding:14px 0;gap:10px}
+.ficha div{flex:1 1 270px;min-width:0}
+.ficha h2{font-size:17px}
+.ficha select{width:auto;margin:0}
+.ficha button:not(.main){min-width:166px}
+#controles{border-top:1px solid var(--borde);padding-top:18px}
+@media(max-width:750px){
+  .ficha div{flex-basis:100%}.ficha button,.ficha select,.vistas button{flex:auto}
+  .ficha button:not(.main){min-width:0}.ficha button,.vistas button{padding-inline:10px}
+}

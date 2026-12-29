@@ -1,0 +1,117 @@
+{
+  "veredicto": "APTO",
+  "csv_identicos_entre_pasadas": true,
+  "consultas_conciliadas": {
+    "total_ventas": {
+      "columnas": [
+        "filas",
+        "importes_medidos",
+        "ventas_centimos"
+      ],
+      "filas": [
+        [
+          10000,
+          9999,
+          12499000
+        ]
+      ],
+      "sha256_csv": "c535c8fa7a666e7bcf379cdb187a6559e0b5ac4eba5efdeb5f782fbb61fba352"
+    },
+    "ventas_por_periodo": {
+      "columnas": [
+        "periodo",
+        "filas",
+        "importes_medidos",
+        "ventas_centimos"
+      ],
+      "filas": [
+        [
+          "2026-01",
+          5000,
+          5000,
+          6250250
+        ],
+        [
+          "2026-02",
+          5000,
+          4999,
+          6248750
+        ]
+      ],
+      "sha256_csv": "d67299bc3631b543c9386dd388fb63404894ca62dcde35a491060d461b671ee6"
+    },
+    "nulos": {
+      "columnas": [
+        "columna",
+        "nulos"
+      ],
+      "filas": [
+        [
+          "venta_id",
+          0
+        ],
+        [
+          "fecha",
+          0
+        ],
+        [
+          "cliente_id",
+          1
+        ],
+        [
+          "importe_centimos",
+          1
+        ]
+      ],
+      "sha256_csv": "ef35a6868919ca782a4c1bf1e79125f2ee4f6467101142478113f3c46f8f1f36"
+    },
+    "huerfanas": {
+      "columnas": [
+        "cliente_id",
+        "ventas_huerfanas"
+      ],
+      "filas": [
+        [
+          "C99",
+          1
+        ]
+      ],
+      "sha256_csv": "df819b4884ac3a1eb5001f3a3262bdf3acdb8fa8078fe5ffa2885f0246793f2e"
+    },
+    "conciliacion": {
+      "columnas": [
+        "periodo",
+        "filas",
+        "importes_medidos",
+        "ventas_centimos",
+        "referencia_centimos",
+        "diferencia_centimos",
+        "estado"
+      ],
+      "filas": [
+        [
+          "2026-01",
+          5000,
+          5000,
+          6250250,
+          6250000,
+          250,
+          "descuadre"
+        ]
+      ],
+      "sha256_csv": "573cbb0aa217754414f3d383243a8e3870e23eff44c055447fd0b2c7098884b7"
+    }
+  },
+  "fuentes_sha256": {
+    "analitica.py": "3a2435257a61d5067ed305c3a1208369a185b0969fb5b44db3643ee372cf84e7",
+    "analizar": "b6b817978b49b5b5daaac95bc5cf2ebfab73064bfa42d74ce06bcebd61afbbc2",
+    "prueba.py": "23aafc5f83609c2dab8d35f0f585d6f4397f313617a684c556dada6af1752a95",
+    "datos/ventas_sinteticas.csv": "66b124364dcc7c1fd909c19608afffa1f12c46eeba034c1245948893ed085f7a",
+    "datos/referencia.json": "0b9a9b4ec44f2a78b1ed72cb6b120d9e7789a88d29967caad5f34fd3b1eeb682",
+    "sql/total_ventas.sql": "511345ed24e42bea0f34239f2215df6d811584f1eb9e543e2faea608c5909d39",
+    "sql/ventas_por_periodo.sql": "287ff4ba21b69a041a2a231914b06cf13c113c363a40cd862cdb7246a7f143ee",
+    "sql/nulos.sql": "750f309a1e098478bd4bc4e8f3f97dda2b54cdc07ac381850c8c0e7430a2e3ad",
+    "sql/huerfanas.sql": "4fd2e1454408682bfb04ef71036e665b4ad5bbf11251daa0e322ed3380c6b484",
+    "sql/conciliacion.sql": "bcd85855173069b4a8da9974ba8869ab1bc322db0a245701310cbc11c7b57b00"
+  }
+}

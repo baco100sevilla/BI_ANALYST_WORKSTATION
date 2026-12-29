@@ -1,0 +1,95 @@
+<!doctype html><html lang="es"><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+    <title>Cierre BI · Suministros Delta</title><style>:root{
+  --bg:#0d1727;--panel:#152337;--control:#1a2b3f;--borde:#2a3d54;--texto:#f5f7ff;
+  --tenue:#a9bacc;--menta:#65e3c9;--azul:#79cfff;--ambar:#f7bf62;--rojo:#fa8691;
+  color-scheme:dark;font:15px/1.45 "Segoe UI",Roboto,Arial,sans-serif;
+  background:var(--bg);color:var(--texto);font-variant-numeric:tabular-nums
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0}
+header,main{max-width:1120px;margin:auto;padding:20px 4vw}
+header{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:650;letter-spacing:.07em;color:var(--menta);border-bottom:1px solid var(--borde)}
+header span,p,small{color:var(--tenue);letter-spacing:normal;font-weight:400}
+h1{font-size:clamp(24px,3vw,38px);margin:8px 0}
+h2{margin:0}
+p{margin:6px 0 16px}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+a{color:var(--azul);text-underline-offset:4px}
+nav a,section,details{background:var(--panel);border:1px solid var(--borde);border-radius:12px;padding:18px}
+nav a{display:grid;gap:6px;text-decoration:none}
+a:focus-visible,summary:focus-visible,nav a:hover,section:target{outline:2px solid var(--menta);outline-offset:2px}
+strong{font-size:clamp(19px,2vw,26px);color:var(--texto)}
+.estado{color:var(--menta);margin:20px 0}
+section,details{margin:14px 0;scroll-margin:12px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:right;border-bottom:1px solid var(--borde);padding:9px 5px}
+th:first-child{text-align:left}
+thead th{color:var(--tenue);font-weight:500}
+.graf{text-align:left;padding-left:4%;width:36%}
+i{display:block;height:8px;background:var(--menta);border-radius:4px}
+#compras i{background:var(--azul)}
+#tesoreria i,.aviso i{background:var(--ambar)}
+.aviso td:nth-child(3){color:var(--ambar);font-weight:700}
+summary,a{cursor:pointer;min-height:44px;display:flex;align-items:center}
+summary{color:var(--menta);font-weight:600}
+summary:before{content:"＋";margin-right:10px}
+details[open] summary:before{content:"−"}
+section details{background:var(--bg);padding:0 12px;margin-bottom:0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:850px){nav{grid-template-columns:repeat(2,1fr)}.graf{display:none}}
+@media(max-width:520px){header,main{padding:12px}nav{gap:7px}nav a,section{padding:10px}table{font-size:13px}th,td{padding:10px 3px}strong{font-size:17px}}
+</style>
+    <body id="inicio"><header>BI ANALYST WORKSTATION <span>Ejercicio sintético · Enero – junio 2026</span></header>
+    <main><h1>Cierre de Suministros Delta</h1>
+    <p>¿Por qué baja el saldo bancario si las ventas dejan margen? Compara el flujo mensual con el margen y revisa los recuentos.</p>
+    <nav><a href="#ventas">Ventas netas<strong>880,00 €</strong><small>Margen bruto · 247,20 €</small></a><a href="#compras">Compras netas<strong>1.520,00 €</strong><small>Sin impuestos</small></a><a href="#tesoreria">Banco al cierre<strong>1.190,00 €</strong><small>Flujo semestral · -810,00 €</small></a><a href="#inventario">Inventario final<strong>253 uds.</strong><small>Corte del 30 de junio</small></a></nav>
+    <p class="estado">42 indicadores mensuales verificados con Python · 36 contrastados con la prueba de Power BI del 18/12/2026</p>
+    <section id="ventas"><h2>Ventas</h2><p>Base de todas las líneas menos su coste histórico para el margen.</p>
+        <table><thead><tr><th>Mes</th><th>Ventas netas</th><th>Margen bruto</th><th class="graf">Magnitud de ventas netas</th></tr></thead>
+        <tbody><tr class=""><th scope="row">Enero</th><td>80,00 €</td><td>26,80 €</td><td class="graf"><i style="width:25%"></i></td></tr><tr class=""><th scope="row">Febrero</th><td>80,00 €</td><td>25,40 €</td><td class="graf"><i style="width:25%"></i></td></tr><tr class=""><th scope="row">Marzo</th><td>160,00 €</td><td>48,00 €</td><td class="graf"><i style="width:50%"></i></td></tr><tr class=""><th scope="row">Abril</th><td>80,00 €</td><td>22,60 €</td><td class="graf"><i style="width:25%"></i></td></tr><tr class=""><th scope="row">Mayo</th><td>320,00 €</td><td>84,80 €</td><td class="graf"><i style="width:100%"></i></td></tr><tr class=""><th scope="row">Junio</th><td>160,00 €</td><td>39,60 €</td><td class="graf"><i style="width:50%"></i></td></tr></tbody></table>
+        <details><summary>Ver consulta SQL</summary><pre>SELECT left(Fecha, 7) AS mes,
+       sum(Base::DECIMAL(14,2)) AS ventas,
+       sum(Base::DECIMAL(14,2) - Coste::DECIMAL(14,2)) AS margen
+FROM FactVentas
+GROUP BY mes ORDER BY mes
+</pre></details>
+        <a href="#inicio">Volver al resumen ↑</a></section><section id="compras"><h2>Compras</h2><p>Facturas recibidas, incluidos abonos con signo. La cuota de impuesto queda fuera.</p>
+        <table><thead><tr><th>Mes</th><th>Base recibida</th><th class="graf">Magnitud de base recibida</th></tr></thead>
+        <tbody><tr class=""><th scope="row">Enero</th><td>320,00 €</td><td class="graf"><i style="width:80%"></i></td></tr><tr class=""><th scope="row">Febrero</th><td>320,00 €</td><td class="graf"><i style="width:80%"></i></td></tr><tr class=""><th scope="row">Marzo</th><td>160,00 €</td><td class="graf"><i style="width:40%"></i></td></tr><tr class=""><th scope="row">Abril</th><td>160,00 €</td><td class="graf"><i style="width:40%"></i></td></tr><tr class=""><th scope="row">Mayo</th><td>400,00 €</td><td class="graf"><i style="width:100%"></i></td></tr><tr class=""><th scope="row">Junio</th><td>160,00 €</td><td class="graf"><i style="width:40%"></i></td></tr></tbody></table>
+        <details><summary>Ver consulta SQL</summary><pre>SELECT left(Fecha, 7) AS mes,
+       sum(Base::DECIMAL(14,2)) AS compras
+FROM FactFacturacion
+WHERE Sentido = &#x27;RECIBIDA&#x27;
+GROUP BY mes ORDER BY mes
+</pre></details>
+        <a href="#inicio">Volver al resumen ↑</a></section><section id="tesoreria"><h2>Tesorería</h2><p>Entradas menos salidas del mes. El saldo corresponde al último día de la cuenta sintética.</p>
+        <table><thead><tr><th>Mes</th><th>Flujo neto</th><th>Saldo final</th><th class="graf">Magnitud de flujo neto</th></tr></thead>
+        <tbody><tr class=""><th scope="row">Enero</th><td>-210,00 €</td><td>1.790,00 €</td><td class="graf"><i style="width:100%"></i></td></tr><tr class=""><th scope="row">Febrero</th><td>-210,00 €</td><td>1.580,00 €</td><td class="graf"><i style="width:100%"></i></td></tr><tr class=""><th scope="row">Marzo</th><td>-60,00 €</td><td>1.520,00 €</td><td class="graf"><i style="width:29%"></i></td></tr><tr class=""><th scope="row">Abril</th><td>-90,00 €</td><td>1.430,00 €</td><td class="graf"><i style="width:43%"></i></td></tr><tr class=""><th scope="row">Mayo</th><td>-180,00 €</td><td>1.250,00 €</td><td class="graf"><i style="width:86%"></i></td></tr><tr class=""><th scope="row">Junio</th><td>-60,00 €</td><td>1.190,00 €</td><td class="graf"><i style="width:29%"></i></td></tr></tbody></table>
+        <details><summary>Ver consulta SQL</summary><pre>SELECT left(Fecha, 7) AS mes,
+       sum(Entradas::DECIMAL(14,2) - Salidas::DECIMAL(14,2)) AS flujo,
+       arg_max(Cierre::DECIMAL(14,2), Fecha) AS saldo
+FROM FactBancoDia
+GROUP BY mes ORDER BY mes
+</pre></details>
+        <a href="#inicio">Volver al resumen ↑</a></section><section id="inventario"><h2>Inventario</h2><p>Unidades al cierre por producto y almacén. Se cuentan recuentos con desviación distinta de cero.</p>
+        <table><thead><tr><th>Mes</th><th>Existencias</th><th>Diferencias</th><th class="graf">Magnitud de existencias</th></tr></thead>
+        <tbody><tr class=""><th scope="row">Enero</th><td>173</td><td>0</td><td class="graf"><i style="width:68%"></i></td></tr><tr class="aviso"><th scope="row">Febrero</th><td>201</td><td>1</td><td class="graf"><i style="width:79%"></i></td></tr><tr class=""><th scope="row">Marzo</th><td>209</td><td>0</td><td class="graf"><i style="width:83%"></i></td></tr><tr class=""><th scope="row">Abril</th><td>221</td><td>0</td><td class="graf"><i style="width:87%"></i></td></tr><tr class="aviso"><th scope="row">Mayo</th><td>245</td><td>1</td><td class="graf"><i style="width:97%"></i></td></tr><tr class=""><th scope="row">Junio</th><td>253</td><td>0</td><td class="graf"><i style="width:100%"></i></td></tr></tbody></table>
+        <details><summary>Ver consulta SQL</summary><pre>SELECT left(Fecha, 7) AS mes,
+       sum(Unidades::BIGINT) AS stock,
+       count(*) FILTER (WHERE Diferencia::BIGINT &lt;&gt; 0) AS diferencias
+FROM FactStock
+WHERE Fecha::DATE = last_day(Fecha::DATE)
+GROUP BY mes ORDER BY mes
+</pre></details>
+        <a href="#inicio">Volver al resumen ↑</a></section>
+    <details><summary>Interpretar el cierre</summary>
+    <p>El margen bruto mide rentabilidad antes de otros gastos. El banco refleja cobros y pagos efectivos.
+    La apertura de 2.000,00 € más el flujo de -810,00 € explica el cierre de 1.190,00 €.
+    Revisa los recuentos de febrero y mayo antes de dar por cerrado el inventario.
+    Los movimientos agregados no permiten atribuir el descenso a una factura concreta.</p>
+    <p>Lote sintético 604603c24a97 · Estado de origen AVISO. El flujo se verificó con Python.
+    Power BI aporta una prueba histórica del mismo lote. Las barras expresan magnitud absoluta dentro de cada tabla.</p></details>
+    </main></body></html>

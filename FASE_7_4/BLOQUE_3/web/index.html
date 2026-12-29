@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Laboratorio SQL · BI Analyst Workstation</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/estilos.css">
+  <script defer src="/panel.js"></script>
+</head>
+<body>
+  <a class="skip" href="#resultado">Ir al resultado</a>
+  <aside>
+    <div class="brand"><span aria-hidden="true">⌁</span><div>BI ANALYST<small>WORKSTATION</small></div></div>
+    <nav aria-label="Consultas autorizadas">
+      <button value="total_ventas" aria-current="page"><span aria-hidden="true">∑</span>Total de ventas</button>
+      <button value="ventas_por_periodo"><span aria-hidden="true">▥</span>Por periodo</button>
+      <button value="nulos"><span aria-hidden="true">∅</span>Nulos</button>
+      <button value="huerfanas"><span aria-hidden="true">⊘</span>Claves huérfanas</button>
+      <button value="conciliacion"><span aria-hidden="true">≋</span>Conciliación</button>
+    </nav>
+    <div class="foot">Catálogo de solo lectura<small>5 consultas autorizadas</small></div>
+  </aside>
+  <main>
+    <header>
+      <div><h1>Laboratorio SQL</h1><p>Ventas y calidad de datos</p></div>
+      <div class="meta"><span class="badge">Datos sintéticos</span><small>Windows local · Sin conexión a Internet</small></div>
+    </header>
+    <form id="controles">
+      <div><label for="motor">Motor</label><select id="motor"><option value="duckdb">DuckDB</option><option value="sqlite">SQLite</option></select></div>
+      <div><label for="origen">Formato de origen</label><select id="origen"><option value="csv">CSV</option><option value="parquet">Parquet</option></select></div>
+      <button class="main" type="submit" id="ejecutar">Ejecutar</button>
+    </form>
+    <p id="aviso" role="status" aria-live="polite">Selecciona el motor y pulsa Ejecutar para consultar el lote sintético.</p>
+    <section class="grid" id="kpis" aria-label="Indicadores del lote" hidden></section>
+    <section class="card" id="resultado" tabindex="-1">
+      <div class="row"><div><h2 id="titulo">Total de ventas</h2><p id="detalle">Suma de los importes medidos del periodo.</p></div>
+        <button id="descargar" disabled>Descargar CSV</button></div>
+      <div class="tabla" id="tabla"></div>
+      <p class="nota" id="nota"></p>
+    </section>
+    <div class="bottom">
+      <p id="huella">Solo se admite el lote sintético autorizado.</p>
+      <button id="guardar" disabled>Guardar 5 CSV en el PC</button>
+    </div>
+    <noscript>El laboratorio necesita JavaScript local para enviar la selección al motor.</noscript>
+  </main>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-%%HASH%%'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>ETL Control Center</title>
+  <style>%%ESTILOS%%</style>
+</head>
+<body>
+<a class="skip" href="#page-title">Ir al contenido</a>
+<div class="shell">
+  <aside>
+    <div class="brand"><div class="logo" aria-hidden="true">⌁</div><div><strong>ETL CONTROL</strong><small>BI ANALYST WORKSTATION</small></div></div>
+    <nav aria-label="Secciones">
+      <button data-view="overview" aria-current="page"><span class="navmark" aria-hidden="true">◫</span> Resumen</button>
+      <button data-view="runs"><span class="navmark" aria-hidden="true">≡</span> Ejecuciones</button>
+      <button data-view="quality"><span class="navmark" aria-hidden="true">✓</span> Calidad</button>
+      <button data-view="incidents"><span class="navmark" aria-hidden="true">!</span> Incidencias</button>
+      <button data-view="sources"><span class="navmark" aria-hidden="true">◷</span> Fuentes y frescura</button>
+    </nav>
+    <div class="asidefoot"><strong id="modo-lateral">Historial local</strong><p id="origen-lateral"></p></div>
+  </aside>
+  <main class="main">
+    <header class="top">
+      <div><h1 id="page-title" tabindex="-1">Monitor ETL</h1><p class="sub" id="page-sub">Estado, calidad y excepciones de los procesos</p></div>
+      <div class="top-meta"><span class="tag" id="modo"></span><small id="corte"></small><small id="dispositivos"></small></div>
+    </header>
+    <div class="filters" role="group" aria-label="Filtros comunes">
+      <div class="filter-fields">
+        <div class="field"><label for="periodo">Periodo</label><select id="periodo">
+          <option value="7">Últimos 7 días</option><option value="14">Últimos 14 días</option>
+          <option value="30">Últimos 30 días</option><option value="custom">Rango personalizado</option>
+          <option value="all">Todo el historial disponible</option>
+        </select></div>
+        <div class="field fecha-campo" hidden><label for="desde">Desde</label><input id="desde" type="date"></div>
+        <div class="field fecha-campo" hidden><label for="hasta">Hasta</label><input id="hasta" type="date"></div>
+        <div class="field"><label for="dispositivo">Dispositivo</label><select id="dispositivo"></select></div>
+        <div class="field"><label for="proceso">Proceso</label><select id="proceso"></select></div>
+        <div class="field"><label for="estado">Estado</label><select id="estado"></select></div>
+      </div>
+      <div class="filter-actions">
+        <button type="button" class="btn" id="restablecer">Restablecer</button>
+        <button type="button" class="btn" id="importar">Importar JSON</button>
+        <button type="button" class="btn primary" id="exportar">Exportar</button>
+      </div>
+      <input type="file" id="archivos" accept=".json,application/json" multiple hidden>
+    </div>
+    <div class="filter-note" id="alcance"></div>
+    <p id="mensaje" class="aviso" role="status" hidden></p>
+    <noscript><p class="aviso">Activa JavaScript local para consultar el informe.</p></noscript>
+    <section id="content" aria-labelledby="page-title"></section>
+    <div class="footer"><span id="pie"></span><span>Europe/Madrid · Sin peticiones externas</span></div>
+  </main>
+</div>
+<dialog id="detalle" aria-labelledby="detalle-titulo">
+  <div class="dialoghead"><h2 id="detalle-titulo">Detalle de ejecución</h2><button class="close" type="button" data-close="detalle">Cerrar</button></div>
+  <div id="detalle-cuerpo"></div>
+</dialog>
+<dialog id="exportacion" aria-labelledby="exportacion-titulo">
+  <div class="dialoghead"><h2 id="exportacion-titulo">Exportar selección</h2><button class="close" type="button" data-close="exportacion">Cerrar</button></div>
+  <p class="muted">Los informes reflejan los filtros actuales. JSON v1 incluye cierres de un solo dispositivo y hasta 1.000 por parte.</p>
+  <div class="filters">
+    <div class="field"><label for="export-dispositivo">Dispositivo para JSON</label><select id="export-dispositivo"></select></div>
+    <div class="field"><label for="export-parte">Parte</label><select id="export-parte"></select></div>
+  </div>
+  <div class="acciones"><button class="btn primary" id="guardar-html">HTML portátil</button><button class="btn" id="guardar-json">JSON v1</button><button class="btn" id="guardar-csv">CSV para Excel</button></div>
+  <p id="export-nota" class="muted"></p>
+</dialog>
+<dialog id="importacion" aria-labelledby="importacion-titulo">
+  <div class="dialoghead"><h2 id="importacion-titulo">Importar JSON v1</h2><button class="close" type="button" data-close="importacion">Cerrar</button></div>
+  <p class="muted">Selecciona los informes locales. Las ejecuciones repetidas se contabilizan una sola vez.</p>
+  <label class="declaracion"><input id="import-datos-sinteticos" type="checkbox"> Los informes contienen datos sintéticos</label>
+  <button type="button" id="elegir-json" class="btn primary">Elegir archivos JSON</button>
+</dialog>
+<script type="application/json" id="instantanea">%%DATOS%%</script>
+<script>%%APLICACION%%</script>
+</body>
+</html>

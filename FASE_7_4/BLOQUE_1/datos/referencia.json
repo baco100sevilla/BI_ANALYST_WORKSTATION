@@ -1,0 +1,5 @@
+{
+  "clientes": ["C01", "C02", "C03", "C04", "C05"],
+  "periodo": "2026-01",
+  "ventas_centimos": 6250000
+}
